@@ -283,7 +283,7 @@ Every selected model runs every case. With `--judge` there is one more call per 
 ## Honest limits
 
 - 40 synthetic cases is a small sample. One case moves accuracy by 2.5 points. p95 over 40 cases is close to the slowest case.
-- The bundled labels come from a rule checker written for the synthetic data. Some policy clauses overlap, so a few labels are debatable. Read the most common mistakes in `summary.md` before blaming a model.
+- The bundled labels come from a rule checker written for the synthetic data. Some policy clauses overlap. The rule order is stated in the "Rule order" section of the bundled policy, so the models and the checker use the same order. Read the most common mistakes in `summary.md` before blaming a model.
 - The judge is a model too. It can reward a wrong decision that sounds good, and it may favor answers in its own style. Nova 2 Lite as the default judge is also one of the contenders. Use the judge next to exact match, not instead of it.
 - Latency is measured from your machine, so network distance counts. Cross-Region profiles add routing. Throttled calls are retried by the SDK (up to 4 attempts) and that time counts as latency. Parallel calls (`--workers`) can cause throttling on low quotas.
 - One maxTokens value is used for every model. A model that rejects it is skipped with a ValidationException. Rerun with a lower `--max-tokens` if you need that model, and note the change.
