@@ -92,6 +92,9 @@ except catalog.DiscoveryError as e:
     st.error(f"Could not list models: {e}. Check AWS credentials and the IAM permissions "
              "bedrock:ListFoundationModels and bedrock:ListInferenceProfiles.")
     st.stop()
+except clients.CredentialsSetupError as e:
+    st.error(str(e))
+    st.stop()
 if warning:
     st.warning(warning)
 
@@ -136,8 +139,12 @@ client = None
 if task:
     cases = task.cases[: int(limit)] if limit else task.cases
     answer_key = {build_prompt(task, c): task.label_of(c) for c in cases} if mock else None
-    client = clients.runtime_client(region, mock, answer_key=answer_key, labels=task.labels,
-                                    answer_field=task.answer_field)
+    try:
+        client = clients.runtime_client(region, mock, answer_key=answer_key, labels=task.labels,
+                                        answer_field=task.answer_field)
+    except clients.CredentialsSetupError as e:
+        st.error(str(e))
+        st.stop()
 
 c1, c2 = st.columns([1, 3])
 if c1.button("Check access", disabled=not (selected and client)):

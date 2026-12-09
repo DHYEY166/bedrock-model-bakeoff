@@ -114,7 +114,7 @@ def confirm_many(n, args, input_fn=input):
     return input_fn("Continue? [y/N] ").strip().lower() in ("y", "yes")
 
 
-def main(argv=None):
+def _main(argv=None):
     args = parse_args(argv)
     weights = parse_weights(args.weights)
     price_file = load_prices(args.prices)
@@ -233,6 +233,14 @@ def main(argv=None):
     print(f"Results written to {out_dir}/ (summary.md, summary.csv, rows.csv"
           + (", judge.csv" if judge_rows else "") + ", answers.json, run.json)")
     return 0
+
+
+def main(argv=None):
+    try:
+        return _main(argv)
+    except clients.CredentialsSetupError as e:
+        print("error: " + str(e), file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

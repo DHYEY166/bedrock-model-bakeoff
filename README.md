@@ -266,7 +266,8 @@ Notes:
 
 Any normal AWS credential source works (boto3 reads the standard chain). Two simple options:
 
-- **AWS CLI v2:** run `aws login` to sign in with your console credentials, then `aws sts get-caller-identity` to check.
+- **AWS CLI v2:** use a dedicated IAM user (for example `cb-builder`) with console access, the AWS managed policy `SignInLocalDevelopmentAccess`, and the policy above. Sign out of any root session in your browser first, because `aws login` can pick up an open root session and then run as root. Run `aws login --profile cb-builder` and sign in as the IAM user. Before you confirm, check that the identity the CLI shows ends in `user/cb-builder`, not `:root`. Then run `export AWS_PROFILE=cb-builder` in the same terminal, and check with `aws sts get-caller-identity --profile cb-builder`.
+- If boto3 says `Missing Dependency: ... botocore[crt]`, install `pip install "boto3[crt]"`. This repo already asks for it.
 - **AWS CloudShell:** open CloudShell in us-east-1, clone the repo, `pip install -e .` and run the CLI there. The credentials are already set.
 
 ### 4. Smoke test
