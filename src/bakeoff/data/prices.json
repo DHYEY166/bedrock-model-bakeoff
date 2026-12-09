@@ -1,0 +1,46 @@
+{
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "region": "us-east-1",
+  "tier": "Standard on-demand",
+  "source": "AWS Price List bulk file AmazonBedrock (publicationDate 2026-12-08T13:12:52Z), https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json ; Ergo also matches the model card https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+  "retrieved_at": "2026-12-09",
+  "note": "Standard on-demand list prices in us-east-1. us. geo profiles use the us-east-1 Standard row. global. profiles are cheaper. Prices change: check the Bedrock pricing page and Cost Explorer after a small run. Add any model you test here, with input and output USD per 1M tokens.",
+  "contenders": [
+    "us.amazon.ergo-1.0",
+    "us.amazon.nova-2-lite-v1:0",
+    "openai.gpt-oss-120b-1:0",
+    "us.meta.llama4-maverick-17b-instruct-v1:0",
+    "mistral.mistral-large-3-675b-instruct"
+  ],
+  "models": {
+    "us.amazon.ergo-1.0": {
+      "input": 1.1,
+      "output": 3.3
+    },
+    "global.amazon.ergo-1.0": {
+      "input": 1,
+      "output": 3
+    },
+    "us.amazon.nova-2-lite-v1:0": {
+      "input": 0.33,
+      "output": 2.75
+    },
+    "global.amazon.nova-2-lite-v1:0": {
+      "input": 0.3,
+      "output": 2.5
+    },
+    "openai.gpt-oss-120b-1:0": {
+      "input": 0.15,
+      "output": 0.6
+    },
+    "us.meta.llama4-maverick-17b-instruct-v1:0": {
+      "input": 0.24,
+      "output": 0.97
+    },
+    "mistral.mistral-large-3-675b-instruct": {
+      "input": 0.5,
+      "output": 1.5
+    }
+  }
+}

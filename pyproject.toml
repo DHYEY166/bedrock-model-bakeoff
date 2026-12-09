@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bedrock-model-bakeoff"
+version = "0.1.0"
+description = "Run one labeled task across Amazon Bedrock models and pick the one to ship."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Dhyey Desai" }]
+requires-python = ">=3.10"
+dependencies = ["boto3>=1.35"]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.36", "pandas>=2.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+bakeoff = "bakeoff.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bakeoff = ["data/*.json", "data/*/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

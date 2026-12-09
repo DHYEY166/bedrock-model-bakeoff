@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[ui,dev]"
+      - name: Unit tests (mocked Bedrock, no AWS credentials)
+        run: pytest -q
+      - name: Mock end to end run
+        run: |
+          bakeoff --mock --list-models
+          bakeoff --mock --models us.amazon.ergo-1.0,openai.gpt-oss-120b-1:0,cohere.command-r-plus-v1:0,us.anthropic.claude-3-5-haiku-20241022-v1:0 --judge --limit 10

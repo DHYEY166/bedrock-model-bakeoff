@@ -1,0 +1,326 @@
+# Bedrock Model Bake-off
+
+Pick the Amazon Bedrock model that should run your task, using your own cases, your own rules and real prices.
+
+You give it a CSV of cases with the expected answers and a policy file. It sends every case to every model you choose, with the same prompt and settings. Then it scores each model on accuracy, valid JSON, true cost and latency, and names the model to ship.
+
+The bundled example is the card dispute triage task from [bedrock-dispute-triage](https://github.com/DHYEY166/bedrock-dispute-triage): 40 synthetic disputes, a 9 clause policy, one JSON decision per case.
+
+## Why
+
+A leaderboard tests someone else's task. A single good answer in a playground is not proof. To choose a model for a real workload you need the same cases, the same prompt and the same settings for every model, plus the cost of the tokens it actually used. This tool does that in one command.
+
+## Features
+
+- **Choose your models.** Lists every text model your account can see in a Region, grouped by company (Amazon, Anthropic, Meta, Mistral AI, OpenAI and more). Pick by number, range, company name or model ID.
+- **Inference profiles handled.** Models that only run through a cross-Region inference profile, such as Amazon Ergo, are listed by their callable profile ID (`us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`).
+- **Access check.** One tiny call per model finds the ones your account cannot call. Models that return AccessDenied are skipped and kept out of the scores.
+- **Three ways to score.** Exact match against labels, JSON validity, and an optional blind judge that scores shuffled, anonymous answers from 0 to 10.
+- **True cost.** Tokens from the Converse `usage` field times the list price. If a reply is not valid JSON, the model gets one repair retry, and that retry counts toward its cost and latency.
+- **Latency p50 and p95** per model.
+- **Composite score and verdict.** 0.6 correctness + 0.2 cost + 0.2 latency by default. The weights are yours to change.
+- **Any task.** Bring any CSV with an input and a label column, plus a policy or prompt file.
+- **CLI and a Streamlit UI.**
+- **Mock mode.** Runs end to end with no AWS account, for trying it out and for CI.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[cases.csv + policy.md] --> B[bakeoff]
+    L[ListFoundationModels + ListInferenceProfiles] --> P[company-wise model list]
+    P -->|you pick| B
+    B -->|Converse, same prompt and maxTokens| M[selected models]
+    M --> C[parse JSON, one repair retry]
+    C --> D[exact match vs labels]
+    C --> E[blind judge, optional]
+    C --> F[tokens x prices.json = true cost]
+    C --> G[latency p50 / p95]
+    D & E & F & G --> S[composite score + verdict]
+    S --> O[summary.md, summary.csv, rows.csv]
+```
+
+The label column is never sent to the models or to the judge.
+
+## Setup
+
+Python 3.10 or newer.
+
+```bash
+git clone https://github.com/DHYEY166/bedrock-model-bakeoff.git
+cd bedrock-model-bakeoff
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[ui,dev]"
+```
+
+## Try it with no AWS account (mock mode)
+
+Mock mode uses a fixed sample model list and fake answers, tokens and timings. It shows how the tool works. Its numbers are not model results.
+
+```bash
+bakeoff --mock --list-models
+bakeoff --mock --pick
+bakeoff --mock --models us.amazon.ergo-1.0,openai.gpt-oss-120b-1:0,cohere.command-r-plus-v1:0 --judge
+streamlit run app/streamlit_app.py      # mock mode is on by default in the sidebar
+```
+
+In mock mode, Anthropic models pretend to return AccessDenied so you can see how skipped models are reported.
+
+## Use it with Bedrock
+
+First do the AWS setup below. Then:
+
+```bash
+# 1. See what your account can call, grouped by company
+bakeoff --list-models
+
+# 2. Pick from the list, check access, and run 5 cases as a cheap smoke test
+bakeoff --pick --check-access --limit 5
+
+# 3. Full run with chosen models and the blind judge
+bakeoff --models us.amazon.ergo-1.0,us.amazon.nova-2-lite-v1:0,openai.gpt-oss-120b-1:0 --judge
+
+# 4. Change weights or add a price later without calling any model again
+bakeoff --score-only --weights 0.8,0.1,0.1
+```
+
+With no `--models` or `--pick`, it runs the default lineup in `prices.json`: Amazon Ergo, Nova 2 Lite, gpt-oss-120b, Llama 4 Maverick and Mistral Large 3.
+
+At the `--pick` prompt you can type:
+
+| Input | Meaning |
+|---|---|
+| `1,4,7` | models 1, 4 and 7 |
+| `3-6` | models 3 to 6 |
+| `Meta` | every Meta model in the list |
+| `openai.gpt-oss-120b-1:0` | that exact ID |
+| `1-2,Mistral,openai.gpt-oss-120b-1:0` | any mix |
+| `all` | everything (not recommended, see the cost warning) |
+
+Main options:
+
+| Option | What it does |
+|---|---|
+| `--region` | Region to list and call models in (default `us-east-1`) |
+| `--list-models` | print the company-wise list and exit |
+| `--pick` / `--models` | choose models interactively or by ID |
+| `--no-global` | hide `global.` inference profiles |
+| `--check-access` | one tiny call per model first, skip the ones you cannot call |
+| `--limit N` | only the first N cases |
+| `--judge`, `--judge-model` | add the blind judge (default `us.amazon.nova-2-lite-v1:0`) |
+| `--correctness accuracy\|judge` | which correctness term goes into the composite |
+| `--weights 0.6,0.2,0.2` | correctness, cost, latency |
+| `--max-tokens` | same for every model (default 8192, the Amazon Ergo model card recommends 8192 or more) |
+| `--workers` | parallel cases per model (default 4) |
+| `--prices` | your own price file |
+| `--out-dir` | where results go (default `results/`) |
+| `--score-only` | rebuild the summary from saved results |
+
+### Streamlit UI
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Turn off "Mock mode" in the sidebar to use your AWS credentials. Models are shown in one expandable list per company. Pick models from each list, tick "All <company> models", or type a selection the same way as the CLI. Then run, and see the verdict, the summary table, charts for accuracy, cost and latency, and download buttons for the results.
+
+## Use your own data
+
+Any CSV works. One row per case, an optional ID column, and a label column with the expected answer.
+
+```bash
+bakeoff --data tickets.csv --policy routing_rules.md --label-column expected_team \
+        --id-column ticket_id --answer-field team --models ...
+```
+
+- Allowed answers come from the label column, or pass `--labels a,b,c`.
+- No labels? Pass `--labels` and use `--judge --correctness judge`.
+- For more control (system prompt, extra JSON keys), write a `task.json` like [the bundled one](src/bakeoff/data/disputes/task.json) and pass `--task path/to/task.json`.
+
+## Scoring
+
+| Term | How it is measured |
+|---|---|
+| Exact match | the model's answer equals the label |
+| JSON valid first try | share of first replies that parse and use an allowed answer |
+| Blind judge | per case, answers are shuffled and named A, B, C. The judge sees the policy and the case, never the label or the model names, and scores each 0 to 10 |
+| True cost | (input tokens x input price + output tokens x output price), first call plus any repair retry |
+| Latency | wall clock time per case, including a repair retry. p50 and p95 use the nearest rank method |
+
+Composite score, each term from 0 to 1:
+
+- correctness = exact match accuracy, or judge average / 10
+- cost = cheapest model's true cost / this model's true cost
+- latency = fastest p50 / this model's p50
+
+**Missing prices.** Prices come only from `prices.json`. A model that is not in the file shows `n/a (add to prices.json)`. It is never shown as $0 and no price is guessed. When any selected model has no price, the cost term is dropped for every model and the other weights are scaled to add up to 1 (0.6 and 0.2 become 0.75 correctness and 0.25 latency). Comparing some models with cost and others without would not be fair. Add the price and run `bakeoff --score-only` to bring cost back. The same rule applies to correctness when the data has no labels.
+
+The judge's own cost is reported on its own line and is not added to any model.
+
+## Prices
+
+[`src/bakeoff/data/prices.json`](src/bakeoff/data/prices.json) holds us-east-1 Standard on-demand list prices per 1M tokens, taken from the AWS Price List file for Amazon Bedrock (published Dec 8, 2026):
+
+| Model ID | Input | Output |
+|---|---|---|
+| `us.amazon.ergo-1.0` | $1.10 | $3.30 |
+| `global.amazon.ergo-1.0` | $1.00 | $3.00 |
+| `us.amazon.nova-2-lite-v1:0` | $0.33 | $2.75 |
+| `global.amazon.nova-2-lite-v1:0` | $0.30 | $2.50 |
+| `openai.gpt-oss-120b-1:0` | $0.15 | $0.60 |
+| `us.meta.llama4-maverick-17b-instruct-v1:0` | $0.24 | $0.97 |
+| `mistral.mistral-large-3-675b-instruct` | $0.50 | $1.50 |
+
+Prices change. Check the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/) before you rely on them, and add any other model you test with the exact ID you call it with.
+
+## Output
+
+Results go to `results/` (or `--out-dir`):
+
+| File | Contents |
+|---|---|
+| `summary.md` | the table, weights, verdict, notes, most common mistakes, skipped models |
+| `summary.csv` | one row per model |
+| `rows.csv` | one row per model per case: answer, label, tokens, cost, latency, retry, error |
+| `judge.csv` | blind judge scores (with `--judge`) |
+| `answers.json` | the raw replies |
+| `run.json` | settings for the run, skipped models, judge cost |
+
+## Sample output (MOCK)
+
+> This is from `--mock`. The answers, tokens and timings are fake. It shows the format only. It says nothing about how these models perform. Full file: [docs/sample-mock-output.md](docs/sample-mock-output.md).
+
+| model | exact match | judge 0-10 | JSON valid first try | retries | true cost USD | USD per 1k cases | p50 ms | p95 ms | composite |
+|---|---|---|---|---|---|---|---|---|---|
+| openai.gpt-oss-120b-1:0 | 85.0% | 6.97 | 100% | 0 | 0.007734 | 0.1934 | 608 | 870 | 0.8875 |
+| us.amazon.nova-2-lite-v1:0 | 87.5% | 7.3 | 98% | 1 | 0.019245 | 0.4811 | 1377 | 1969 | 0.7666 |
+| cohere.command-r-plus-v1:0 | 92.5% | 6.97 | 98% | 1 | n/a (add to prices.json) | n/a (add to prices.json) | 2380 | 3278 | 0.7576 |
+| us.meta.llama4-maverick-17b-instruct-v1:0 | 80.0% | 7.35 | 98% | 1 | 0.016116 | 0.4029 | 1942 | 2396 | 0.6783 |
+| us.amazon.ergo-1.0 | 75.0% | 6.6 | 100% | 0 | 0.032394 | 0.8098 | 3281 | 4572 | 0.6088 |
+| mistral.mistral-large-3-675b-instruct | 70.0% | 7.22 | 98% | 1 | 0.026334 | 0.6583 | 1946 | 3269 | 0.6031 |
+
+## AWS setup
+
+### 1. Model access
+
+- Open the Amazon Bedrock console in **us-east-1** and go to **Model catalog**.
+- Amazon models such as Amazon Ergo and Nova 2 Lite are available by default. Amazon Ergo has no in-Region on-demand option. It runs only through `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`. From us-east-1 the US profile routes requests to us-east-2.
+- Third-party models served through AWS Marketplace are enabled on their first call. That first call needs the AWS Marketplace permissions in the policy below and a valid payment method on the account. Setup can take up to 15 minutes.
+- Anthropic models older than Claude Opus 4.7 need the one-time First Time Use form. Open an Anthropic model in the Model catalog to submit it.
+
+### 2. IAM permissions
+
+Attach this policy to the IAM user or role you run the tool with. Replace `ACCOUNT_ID`.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListModels",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:ListFoundationModels",
+        "bedrock:ListInferenceProfiles",
+        "bedrock:GetFoundationModel",
+        "bedrock:GetInferenceProfile"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "InvokeModelsAndProfiles",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": [
+        "arn:aws:bedrock:*::foundation-model/*",
+        "arn:aws:bedrock:*:ACCOUNT_ID:inference-profile/*"
+      ]
+    },
+    {
+      "Sid": "GlobalProfilesUnderlyingModels",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": "arn:aws:bedrock:::foundation-model/*"
+    },
+    {
+      "Sid": "MarketplaceFirstUse",
+      "Effect": "Allow",
+      "Action": [
+        "aws-marketplace:Subscribe",
+        "aws-marketplace:Unsubscribe",
+        "aws-marketplace:ViewSubscriptions"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+Notes:
+
+- The Converse API is authorized with `bedrock:InvokeModel`.
+- A cross-Region profile needs permission on the profile **and** on the underlying model in every Region it routes to. That is why the model ARN uses `*` for the Region. A `global.` profile also needs the Region-less model ARN `arn:aws:bedrock:::foundation-model/...`.
+- To lock it down, replace the wildcards with the profiles and model IDs you actually test.
+
+### 3. Credentials
+
+Any normal AWS credential source works (boto3 reads the standard chain). Two simple options:
+
+- **AWS CLI v2:** run `aws login` to sign in with your console credentials, then `aws sts get-caller-identity` to check.
+- **AWS CloudShell:** open CloudShell in us-east-1, clone the repo, `pip install -e .` and run the CLI there. The credentials are already set.
+
+### 4. Smoke test
+
+```bash
+bakeoff --list-models
+bakeoff --check-access --models us.amazon.ergo-1.0,openai.gpt-oss-120b-1:0 --limit 3
+```
+
+## Cost warning
+
+Every selected model runs every case. With `--judge` there is one more call per case. The tool prints the number of calls before it starts and asks before running more than 8 models (`--yes` skips the question). Start with `--limit 3` or `--limit 5`, look at the cost in `summary.md`, then do the full run. Reasoning models can write thousands of output tokens per case, so output price matters more than it looks. Check Cost Explorer after your first run.
+
+## Honest limits
+
+- 40 synthetic cases is a small sample. One case moves accuracy by 2.5 points. p95 over 40 cases is close to the slowest case.
+- The bundled labels come from a rule checker written for the synthetic data. Some policy clauses overlap, so a few labels are debatable. Read the most common mistakes in `summary.md` before blaming a model.
+- The judge is a model too. It can reward a wrong decision that sounds good, and it may favor answers in its own style. Nova 2 Lite as the default judge is also one of the contenders. Use the judge next to exact match, not instead of it.
+- Latency is measured from your machine, so network distance counts. Cross-Region profiles add routing. Throttled calls are retried by the SDK (up to 4 attempts) and that time counts as latency. Parallel calls (`--workers`) can cause throttling on low quotas.
+- One maxTokens value is used for every model. A model that rejects it is skipped with a ValidationException. Rerun with a lower `--max-tokens` if you need that model, and note the change.
+- Prices are static list prices for us-east-1 Standard on-demand. Batch, provisioned, cached tokens and discounts are not modeled.
+- `global.` profiles can route a request to any supported commercial Region. Check that fits your data rules.
+- The mock model list is a fixed sample. It is not your live list.
+
+## Project layout
+
+```
+src/bakeoff/
+  catalog.py   list models and profiles, group by company, parse selections
+  task.py      load a CSV + policy task, build the prompt, parse replies
+  runner.py    Converse calls, repair retry, AccessDenied skip, access check
+  judge.py     blind judge with shuffled anonymous answers
+  scoring.py   accuracy, true cost, p50/p95, composite, verdict
+  report.py    Markdown, CSV and JSON output
+  mock.py      fake Bedrock clients for --mock and tests
+  cli.py       the bakeoff command
+  data/        prices.json and the bundled dispute task
+app/streamlit_app.py
+tests/
+```
+
+## Tests
+
+```bash
+pytest -q
+```
+
+The tests use fake Bedrock clients and a patched `boto3.client`, so they need no AWS account. They cover model grouping and profile mapping, selection parsing, missing price scoring, AccessDenied skips, repair retry cost, judge shuffling and blindness, the CLI end to end in mock mode and the Streamlit app. GitHub Actions runs them on every push.
+
+## Related
+
+- [bedrock-dispute-triage](https://github.com/DHYEY166/bedrock-dispute-triage): the triage agent these cases come from.
+- [model-grand-prix](https://github.com/DHYEY166/model-grand-prix): an earlier web app that races one prompt across Bedrock models side by side. The blind judge and the composite score idea started there.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
