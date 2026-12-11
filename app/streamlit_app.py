@@ -539,7 +539,8 @@ def render_head_to_head(r, board):
         return
     judge = {(j["model_id"], j["case_id"]): j.get("judge_score") for j in r.judge_rows}
     who = {"a": na, "b": nb, "neither": "neither"}
-    st.caption(f"{len(h['disagreements'])} cases where they differ. Open one to see both answers.")
+    n_dis = len(h["disagreements"])
+    st.caption(f"{n_dis} case{'' if n_dis == 1 else 's'} where they differ. Open one to see both answers.")
     for d in h["disagreements"][:40]:
         title = f"{d['case_id']}: expected {d['label']}. {na}: {d['a_answer']}. {nb}: {d['b_answer']}. "                 f"Right: {who[d['right']]}"
         with st.expander(title):

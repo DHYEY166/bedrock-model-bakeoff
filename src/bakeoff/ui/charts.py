@@ -136,9 +136,11 @@ def scatter_chart(board, floor=0.0):
     layers = []
     if floor and floor > lo_acc:
         band = alt.Chart(alt.Data(values=[{"y0": lo_acc, "y1": floor}])).mark_rect(
-            color=P["danger_soft"], opacity=0.9).encode(y="y0:Q", y2="y1:Q")
+            color=P["danger_soft"], opacity=0.9).encode(
+            y=alt.Y("y0:Q", scale=alt.Scale(domain=[lo_acc, 1.0])), y2="y1:Q")
         rule = alt.Chart(alt.Data(values=[{"y": floor, "t": "accuracy floor"}])).mark_rule(
-            color=P["danger"], strokeDash=[4, 4], opacity=0.6).encode(y="y:Q")
+            color=P["danger"], strokeDash=[4, 4], opacity=0.6).encode(
+            y=alt.Y("y:Q", scale=alt.Scale(domain=[lo_acc, 1.0])))
         layers += [band, rule]
     points = base.mark_circle(opacity=0.9, stroke=P["surface"], strokeWidth=1.5, cursor="pointer").encode(
         x=x, y=y, color=color,
@@ -171,13 +173,13 @@ def confusion_chart(cells, labels):
         x=alt.X("answer:N", title="Model answer", sort=answers, axis=alt.Axis(labelAngle=-20)),
         y=alt.Y("label:N", title="Expected label", sort=list(labels)))
     rect = base.mark_rect(cornerRadius=3, stroke=P["surface"], strokeWidth=2, cursor="pointer").encode(
-        color=alt.Color("kind:N", title=None, scale=alt.Scale(domain=["Correct", "Mistake"],
-                                                               range=[P["success_soft"], P["danger_soft"]])),
+        color=alt.Color("kind:N", title=None, legend=None,
+                        scale=alt.Scale(domain=["Correct", "Mistake"], range=[P["success_soft"], P["danger_soft"]])),
         opacity=alt.condition(cell, alt.value(1.0), alt.value(0.45)),
         tooltip=[alt.Tooltip("label:N", title="Expected"), alt.Tooltip("answer:N", title="Answered"),
                  alt.Tooltip("count:Q", title="Answers")]).add_params(cell)
     text = base.mark_text(fontSize=12, fontWeight=600).encode(
-        text="count:Q", color=alt.Color("kind:N", legend=None, scale=alt.Scale(
-            domain=["Correct", "Mistake"], range=[P["success"], P["danger"]])))
+        text="count:Q", color=alt.condition("datum.kind == 'Mistake'", alt.value(P["danger"]),
+                                            alt.value(P["success"])))
     return _style(rect + text, 60 + 46 * len(labels))
 
