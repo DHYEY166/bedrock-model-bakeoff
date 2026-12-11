@@ -75,11 +75,16 @@ def test_no_model_above_the_floor_means_no_recommendation(tmp_path):
 def open_app(tmp_path, monkeypatch, d):
     pytest.importorskip("streamlit")
     from streamlit.testing.v1 import AppTest
+    # The app lists the folders under results/. The box to open another folder is only
+    # shown once at least one results folder exists, so put the run there.
+    listed = tmp_path / "results" / d.name
+    if not listed.exists():
+        shutil.copytree(d, listed)
     monkeypatch.chdir(tmp_path)
     app = str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py")
     at = AppTest.from_file(app, default_timeout=60).run()
-    at.text_input(key="custom_dir").set_value(str(d)).run()
     assert not at.exception
+    assert d.name in at.selectbox(key="source").options
     return at
 
 
