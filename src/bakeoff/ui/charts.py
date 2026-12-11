@@ -72,7 +72,7 @@ def latency_chart(board):
     order = [d["name"] for d in data]
     base = alt.Chart(alt.Data(values=data))
     y = alt.Y("name:N", sort=order, title=None)
-    p95 = base.mark_bar(color=P["accent_soft"], height=18).encode(
+    p95 = base.mark_bar(color=P["line_strong"], height=18).encode(
         y=y, x=alt.X("p95:Q", title="Latency (ms)", axis=alt.Axis(format=",.0f")),
         tooltip=[alt.Tooltip("name:N", title="Model"), alt.Tooltip("p95:Q", title="p95 ms", format=",.0f")])
     p50 = base.mark_bar(color=P["accent"], height=18).encode(

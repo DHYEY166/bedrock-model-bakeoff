@@ -1,7 +1,7 @@
 # Theme for the bake-off app. The same palette is written down in docs/design.md.
 [theme]
 base = "light"
-primaryColor = "#2563EB"
+primaryColor = "#1D4ED8"
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F8FAFC"
 textColor = "#0F172A"

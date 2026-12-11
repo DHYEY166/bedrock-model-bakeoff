@@ -2,31 +2,33 @@
 
 PALETTE = {
     "ink": "#0F172A",          # main text, headings
-    "ink_muted": "#475569",    # secondary text, axis labels
+    "text": "#1E293B",         # body text
+    "ink_muted": "#64748B",    # secondary text, axis labels
     "ink_faint": "#94A3B8",    # captions, the quiet series in charts
     "line": "#E2E8F0",         # borders and grid lines
+    "line_strong": "#CBD5E1",  # inputs, the quiet bar behind a bar
     "canvas": "#F8FAFC",       # page background
     "surface": "#FFFFFF",      # cards and tables
-    "accent": "#2563EB",       # the one accent color: winner, links, primary buttons
-    "accent_soft": "#DBEAFE",  # accent tint for the winner row and chips
+    "accent": "#1D4ED8",       # the one accent color: winner, links, primary buttons
+    "accent_soft": "#EFF6FF",  # accent tint for the winner row and chips
     "success": "#15803D",
-    "success_soft": "#DCFCE7",
+    "success_soft": "#F0FDF4",
     "warn": "#B45309",
-    "warn_soft": "#FEF3C7",
+    "warn_soft": "#FFFBEB",
     "danger": "#B91C1C",
-    "danger_soft": "#FEE2E2",
+    "danger_soft": "#FEF2F2",
 }
 
 # System fonts only: nothing is downloaded, and the app looks native on Mac, Windows and Linux.
-FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif"
-MONO_STACK = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+FONT_STACK = 'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+MONO_STACK = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace'
 
 
 def css():
     p = PALETTE
     return f"""
 .stApp, .stApp *:not([data-testid="stIconMaterial"]):not(code):not(pre) {{ font-family: {FONT_STACK}; }}
-.stApp {{ background: {p['canvas']}; color: {p['ink']}; }}
+.stApp {{ background: {p['canvas']}; color: {p['text']}; }}
 [data-testid="stHeader"] {{ background: transparent; }}
 #MainMenu, footer, [data-testid="stDecoration"] {{ visibility: hidden; height: 0; }}
 .block-container {{ max-width: 1320px; padding-top: 2.2rem; padding-bottom: 4rem; }}

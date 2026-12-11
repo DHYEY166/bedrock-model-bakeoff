@@ -9,19 +9,21 @@ The values below are the single source of truth. In this repo they live in `src/
 | Role | Name in code | Hex | Use |
 |---|---|---|---|
 | Ink | `ink` | #0F172A | Main text, headings, big numbers |
-| Ink muted | `ink_muted` | #475569 | Secondary text, axis labels, table captions |
+| Text | `text` | #1E293B | Body text |
+| Ink muted | `ink_muted` | #64748B | Secondary text, axis labels, table captions |
 | Ink faint | `ink_faint` | #94A3B8 | Captions, the quiet series in a chart |
 | Line | `line` | #E2E8F0 | Card borders, grid lines, dividers |
+| Line strong | `line_strong` | #CBD5E1 | Inputs, the p95 bar |
 | Canvas | `canvas` | #F8FAFC | Page background |
 | Surface | `surface` | #FFFFFF | Cards, tables, charts |
-| Accent | `accent` | #2563EB | The one accent: the recommended model, links, primary buttons, the holdout series |
-| Accent soft | `accent_soft` | #DBEAFE | Winner row, chips, the p95 bar |
+| Accent | `accent` | #1D4ED8 | The one accent: the recommended model, links, primary buttons, the holdout series |
+| Accent soft | `accent_soft` | #EFF6FF | Winner row, chips |
 | Success | `success` | #15803D | Correct answers, good news |
-| Success soft | `success_soft` | #DCFCE7 | Background for a correct cell |
+| Success soft | `success_soft` | #F0FDF4 | Background for a correct cell |
 | Warn | `warn` | #B45309 | Mock data, close calls, things to double check |
-| Warn soft | `warn_soft` | #FEF3C7 | Background for warnings |
+| Warn soft | `warn_soft` | #FFFBEB | Background for warnings |
 | Danger | `danger` | #B91C1C | Wrong answers, failures |
-| Danger soft | `danger_soft` | #FEE2E2 | Background for a wrong cell |
+| Danger soft | `danger_soft` | #FEF2F2 | Background for a wrong cell |
 
 Rules:
 
@@ -32,8 +34,8 @@ Rules:
 
 ## Fonts
 
-- Text: the system font stack `-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif`. Nothing is downloaded, so it works offline and looks native on a Mac.
-- Code and numbers in code blocks: `ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace`.
+- Text: `Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`. Nothing is downloaded. If Inter is installed it is used, if not the system font is used. The triage dashboard uses the same stack.
+- Ids and code: `ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`.
 - Numbers in cards and tables use tabular figures (`font-variant-numeric: tabular-nums`) so columns line up.
 
 | Element | Size | Weight |
@@ -68,14 +70,14 @@ Rules:
 The triage dashboard draws Plotly charts. Use these values so the two apps look alike:
 
 ```python
-INK, MUTED, FAINT, LINE = "#0F172A", "#475569", "#94A3B8", "#E2E8F0"
-CANVAS, SURFACE, ACCENT = "#F8FAFC", "#FFFFFF", "#2563EB"
+INK, TEXT, MUTED, FAINT, LINE = "#0F172A", "#1E293B", "#64748B", "#94A3B8", "#E2E8F0"
+CANVAS, SURFACE, ACCENT = "#F8FAFC", "#FFFFFF", "#1D4ED8"
 GOOD, WARN, BAD = "#15803D", "#B45309", "#B91C1C"
-FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif"
+FONT = 'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
 
 layout = dict(
     paper_bgcolor=SURFACE, plot_bgcolor=SURFACE,
-    font=dict(family=FONT, color=MUTED, size=12),
+    font=dict(family=FONT, color=TEXT, size=12),
     title=dict(font=dict(color=INK, size=15)),
     xaxis=dict(gridcolor=LINE, linecolor=LINE, zeroline=False),
     yaxis=dict(gridcolor=LINE, linecolor=LINE, zeroline=False),
