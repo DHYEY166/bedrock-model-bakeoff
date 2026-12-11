@@ -727,8 +727,14 @@ with tab_run:
     st.markdown(ui.section("Setup", "Mock mode needs no AWS account. Live runs use your AWS credentials and "
                                     "the Region below."), unsafe_allow_html=True)
     a1, a2, a3 = st.columns([2, 1, 2])
-    mock = a1.toggle("Mock mode (no AWS calls)", value=True, key="mock",
+    locked = clients.mock_only()
+    if locked:
+        st.session_state["mock"] = True
+    mock = a1.toggle("Mock mode (no AWS calls)", value=True, key="mock", disabled=locked,
                      help="Fake model list and fake answers. For trying the app without AWS credentials.")
+    if locked:
+        st.info("Live Bedrock calls are turned off in this demo (DEMO_MOCK_ONLY is set). "
+                "Run the app on your own machine to use your AWS account.")
     region = a2.text_input("Bedrock Region", value="us-east-1", key="region")
     include_global = a3.checkbox("Show global inference profiles", value=True)
     if mock:

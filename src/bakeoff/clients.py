@@ -1,4 +1,6 @@
 """Create Bedrock clients, real or mock."""
+import os
+
 from bakeoff.mock import MockControl, MockRuntime
 
 CREDENTIALS_HELP = (
@@ -14,6 +16,19 @@ class CredentialsSetupError(RuntimeError):
     """AWS credentials are missing, the profile does not exist, or botocore[crt] is not installed."""
 
 
+class LiveModeLocked(CredentialsSetupError):
+    """DEMO_MOCK_ONLY is set, so no live Bedrock client can be created."""
+
+
+LOCKED_HELP = ("Live Bedrock calls are turned off here because DEMO_MOCK_ONLY is set. "
+               "Run with --mock, or unset DEMO_MOCK_ONLY on your own machine.")
+
+
+def mock_only():
+    """True when DEMO_MOCK_ONLY is set to 1, true or yes. A hosted demo sets it so nothing can reach Bedrock."""
+    return os.environ.get("DEMO_MOCK_ONLY", "").strip().lower() in ("1", "true", "yes")
+
+
 def _credential_errors():
     from botocore import exceptions as be
 
@@ -24,6 +39,8 @@ def _credential_errors():
 
 
 def _make(service, **kwargs):
+    if mock_only():
+        raise LiveModeLocked(LOCKED_HELP)
     import boto3
 
     try:
