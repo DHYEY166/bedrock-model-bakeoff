@@ -160,7 +160,7 @@ def write_all(out_dir, rows, answers, summary, notes, weights, judge_rows=None, 
     md = summary_markdown(summary, notes, weights, rows, mock, skipped, judge_cost,
                           meta.get("task", ""), meta.get("region", ""), checker=checked)
     if checked:
-        md = md + "\n" + checker_markdown(summary, mock)
+        md = md + "\n" + checker_markdown(summary, mock, meta.get("retry_mode") or "answer")
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as f:
         f.write(md)
     return md
@@ -174,10 +174,19 @@ def _inc(v):
     return "" if v in ("", None) else f"{float(v):+.1f}%"
 
 
-def checker_markdown(summary, mock=False):
+def retry_mode_lines(retry_mode):
+    mode = retry_mode or "answer"
+    if mode == "facts":
+        return ["Retry mode: facts. The retry message showed the model its own decision, the judgment facts with "
+                "quotes and the structured facts. The model was not told the answer: the rules' decision and the "
+                "deciding rule were left out.", ""]
+    return ["Retry mode: answer. The retry message told the model the rules' decision and the deciding rule.", ""]
+
+
+def checker_markdown(summary, mock=False, retry_mode="answer"):
     """The model alone vs with checker section of summary.md for a --with-checker run."""
     from bakeoff import scoring
-    lines = ["## Model alone vs with checker", "",
+    lines = ["## Model alone vs with checker", ""] + retry_mode_lines(retry_mode) + [
              "",
              "Agrees with rules first try is the share of cases where the model's first decision already matched "
              "the rules applied to its own extracted facts. A low value with many retries means the checker did "

@@ -15,6 +15,7 @@ REPAIR_TEXT = ("That was not a single valid JSON object with an allowed value. "
 class RunConfig:
     max_tokens: int = 8192   # the Amazon Ergo model card recommends 8192 or more
     with_checker: bool = False   # run the policy checker on every answer (policy_check.py)
+    retry_mode: str = "answer"   # checker retry message: "answer" shows the rules' decision, "facts" does not
     workers: int = 4         # parallel cases per model
     limit: int | None = None
     per_split: int | None = None   # first N cases of every split (wins over limit)
@@ -103,7 +104,7 @@ def run_case(client, task, model_id, case, prices, max_tokens):
     return row, final_text, None
 
 
-def run_case_checked(client, task, model_id, case, prices, max_tokens, rules=None):
+def run_case_checked(client, task, model_id, case, prices, max_tokens, rules=None, retry_mode="answer"):
     """One case with the policy checker (see policy_check.py). Returns (row, final_text, exception).
 
     answer is the final decision of the system (model plus checker). model_answer is what the model
@@ -171,7 +172,8 @@ def run_case_checked(client, task, model_id, case, prices, max_tokens, rules=Non
                 row["route"], row["answer"] = "accept", rule.decision
             else:
                 row["checker_retry"] = 1
-                text = pc.build_retry_prompt(row["model_answer"], rule, facts, pc.data_facts(case, rules))
+                text = pc.build_retry_prompt(row["model_answer"], rule, facts, pc.data_facts(case, rules),
+                                             mode=retry_mode)
                 convo = messages + [{"role": "assistant", "content": [{"text": last_text or "(empty)"}]},
                                     {"role": "user", "content": [{"text": text}]}]
                 try:
@@ -228,7 +230,7 @@ def run_bakeoff(client, task, models, prices, cfg=None, progress=None):
         rules = policy_check.load_rules()
 
         def one(client_, task_, model_id_, case_, prices_, max_tokens_):
-            return run_case_checked(client_, task_, model_id_, case_, prices_, max_tokens_, rules)
+            return run_case_checked(client_, task_, model_id_, case_, prices_, max_tokens_, rules, cfg.retry_mode)
     else:
         one = run_case
     total = len(models) * len(cases)

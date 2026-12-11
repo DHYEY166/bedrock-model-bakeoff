@@ -199,9 +199,19 @@ def build_checked_prompt(task, case):
     return build_prompt(task, case) + "\n" + FACTS_BLOCK
 
 
-def build_retry_prompt(model_decision, rule, facts, dfacts):
+RETRY_MODES = ("answer", "facts")
+
+
+def build_retry_prompt(model_decision, rule, facts, dfacts, mode="answer"):
+    """The checker retry message. mode "answer" (the default, same as the triage repo) tells the model the
+    rules' decision and the deciding rule. mode "facts" leaves both out, so the model is not told the answer."""
+    if mode not in RETRY_MODES:
+        raise ValueError(f"retry mode must be one of {RETRY_MODES}")
     lines = ["POLICY CHECK: your decision does not match the policy rules.",
-             f"Your decision: {model_decision}", f"Rules decision: {rule.decision} (rule {rule.rule_id})", "",
+             f"Your decision: {model_decision}"]
+    if mode == "answer":
+        lines.append(f"Rules decision: {rule.decision} (rule {rule.rule_id})")
+    lines += ["",
              "Judgment facts read from the texts (quotes checked against the case):"]
     for name, a in facts.items():
         q = f' (quote from {a["source"]}: "{a["quote"]}")' if a.get("quote") else ""

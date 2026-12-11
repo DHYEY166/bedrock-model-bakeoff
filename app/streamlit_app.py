@@ -298,6 +298,11 @@ def render_results(r):
     # ---------------------------------------------------------- checker
     comp = explore.checker_comparison(r)
     if comp:
+        _mode = r.run.get("retry_mode") or "answer"
+        st.markdown(ui.chips([(f"Retry mode: {_mode}", "accent")] + ([("facts only: the model was not told the "
+                                                                      "answer", "warn")] if _mode == "facts" else [])),
+                    unsafe_allow_html=True)
+    if comp:
         st.markdown(ui.section("Model alone vs with checker",
                                "Alone: the model's first decision. With checker: the final decision after the policy "
                                "rules and at most one retry. Unsafe errors are wrong final decisions that are not "
@@ -779,6 +784,11 @@ with tab_run:
     with_checker = st.toggle("With checker (dispute task only)", key="with_checker", value=False,
                              help="Each model also returns the judgment facts with quotes. The triage policy rules "
                                   "check its answer, give one retry on a disagreement, then send the case to a person.")
+    retry_mode = "answer"
+    if with_checker:
+        retry_mode = st.radio("Checker retry message", ["answer", "facts"], key="retry_mode", horizontal=True,
+                              help="answer: the retry tells the model the rules' decision and rule id. facts: both "
+                                   "are left out, so the model is not told the answer.")
     judge_model = b2.text_input("Judge model", value=judge.DEFAULT_JUDGE, disabled=not use_judge)
     correctness = b3.radio("Correctness term", ["accuracy", "judge"], horizontal=True,
                            help="Exact match against labels, or the judge average / 10.")
@@ -927,7 +937,8 @@ with tab_run:
                                    width="stretch")
 
         cfg = runner.RunConfig(max_tokens=int(max_tokens), workers=workers, limit=int(limit) or None,
-                               per_split=int(limit) if per_split and limit else None, with_checker=with_checker)
+                               per_split=int(limit) if per_split and limit else None, with_checker=with_checker,
+                               retry_mode=retry_mode)
         rows, answers, skipped = runner.run_bakeoff(client, task, selected, prices, cfg, progress)
         st.session_state["run_feed"] = feed.summary()
         skipped.update(failed)
@@ -945,14 +956,15 @@ with tab_run:
                 "max_tokens": int(max_tokens), "judge_model": judge_model if use_judge else None,
                 "correctness": correctness, "weights_requested": weights, "weights_used": used,
                 "prices_source": price_file.get("source", ""), "min_accuracy": scoring.DEFAULT_MIN_ACCURACY,
-                "with_checker": bool(with_checker), "max_unsafe": scoring.DEFAULT_MAX_UNSAFE if with_checker else None}
+                "with_checker": bool(with_checker), "max_unsafe": scoring.DEFAULT_MAX_UNSAFE if with_checker else None,
+                "retry_mode": retry_mode if with_checker else None}
         out_dir = (tempfile.mkdtemp(prefix="bakeoff-") if mock
                    else os.path.join(R.results_base_dir(), time.strftime("ui-%Y%m%d-%H%M%S")))
         md = report.write_all(out_dir, rows, answers, summary, notes, used, judge_rows, judge_cost, skipped, mock,
                               meta, prices)
         if with_checker:
             with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
-                fh.write(md + "\n" + report.checker_markdown(summary, mock))
+                fh.write(md + "\n" + report.checker_markdown(summary, mock, retry_mode))
         st.session_state["latest_dir"] = out_dir
         st.session_state["source_request"] = LATEST
         st.session_state["flash"] = (f"Run finished and saved to {out_dir}. Open the Results tab to see it."

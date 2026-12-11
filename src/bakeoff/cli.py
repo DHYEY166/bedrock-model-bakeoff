@@ -72,6 +72,9 @@ def parse_args(argv=None):
     s.add_argument("--with-checker", action="store_true",
                    help="run the triage policy checker on every answer: the model also returns the judgment facts "
                         "with quotes, the rules decide, one retry on a disagreement, then human_review")
+    s.add_argument("--retry-mode", choices=["answer", "facts"], default="answer",
+                   help="with --with-checker: the checker retry message. answer (default) tells the model the rules' "
+                        "decision and rule id. facts leaves both out, so the model is not told the answer")
     s.add_argument("--max-unsafe", type=float, default=scoring.DEFAULT_MAX_UNSAFE, metavar="X",
                    help="with --with-checker: highest unsafe error rate a model may have to be picked (default 0.01)")
     s.add_argument("--judge-model", default=judge.DEFAULT_JUDGE)
@@ -144,7 +147,7 @@ def rescore(args, prices):
                                  run.get("judge_cost_usd"), run.get("task", ""), run.get("region", ""),
                                  checker=checked)
     if checked:
-        md = md + "\n" + report.checker_markdown(summary, mock)
+        md = md + "\n" + report.checker_markdown(summary, mock, run.get("retry_mode") or "answer")
     report.write_csv(os.path.join(dst, "summary.csv"), summary)
     by_split = scoring.summarize_by_split(rows, prices)
     if by_split:
@@ -215,6 +218,8 @@ def confirm_many(n, args, input_fn=input):
 
 def _main(argv=None):
     args = parse_args(argv)
+    if args.retry_mode != "answer" and not args.with_checker and not (args.rescore or args.score_only):
+        raise SystemExit("--retry-mode only works with --with-checker.")
     weights = parse_weights(args.weights)
     price_file = load_prices(args.prices)
     prices = price_file["models"]
@@ -338,7 +343,7 @@ def _main(argv=None):
                   f"(label {row['label'] or '-'}) {row['latency_ms']} ms{tag}")
 
     cfg = runner.RunConfig(max_tokens=args.max_tokens, workers=args.workers, limit=args.limit,
-                           per_split=args.per_split, with_checker=args.with_checker)
+                           per_split=args.per_split, with_checker=args.with_checker, retry_mode=args.retry_mode)
     rows, answers, run_skipped = runner.run_bakeoff(client, task, models, prices, cfg, progress)
     for mid, why in run_skipped.items():
         print(f"skipped {mid}: {why}")
@@ -366,6 +371,7 @@ def _main(argv=None):
             "correctness": args.correctness, "weights_requested": weights, "weights_used": used,
             "min_accuracy": floor, "with_checker": bool(args.with_checker),
             "max_unsafe": args.max_unsafe if args.with_checker else None,
+            "retry_mode": args.retry_mode if args.with_checker else None,
             "prices_source": price_file.get("source", ""), "seconds": round(time.time() - t0, 1)}
     md = report.write_all(out_dir, rows, answers, summary, notes, used, judge_rows, judge_cost,
                           skipped, args.mock, meta, prices)
