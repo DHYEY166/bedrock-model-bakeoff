@@ -163,8 +163,8 @@ def rescore(args, prices):
         with open(os.path.join(dst, "run.json"), "w", encoding="utf-8") as fh:
             json.dump(run, fh, indent=2)
     print(md)
-    print(f"Rescored {src} with an accuracy floor of {scoring.floor_percent(floor)}. Written to {dst}/. "
-          "No model was called.")
+    how = "with the checker pick rule" if checked else f"with an accuracy floor of {scoring.floor_percent(floor)}"
+    print(f"Rescored {src} {how}. Written to {dst}/. No model was called.")
     return 0
 
 

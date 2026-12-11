@@ -23,7 +23,8 @@ def test_cli_checker_run_without_the_flag_uses_facts(tmp_path):
     md = (out / "summary.md").read_text()
     assert "Retry mode: facts" in md
     assert COPY_SENTENCE not in md
-    assert "did not include the answer" in md
+    # Updated: facts mode now says this once, in the Retry mode paragraph.
+    assert "not told the answer" in md
 
 
 def test_answer_mode_keeps_the_copying_sentence(tmp_path):
