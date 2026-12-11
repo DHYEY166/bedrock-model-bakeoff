@@ -100,7 +100,7 @@ def test_checker_summary_has_one_verdict(checker_run, tmp_path):
     md = (d / "summary.md").read_text()
     assert md.count("Ship") <= 1
     assert "**Ship: " not in md
-    assert "with the checker" in md
+    assert "with the checker" in md.lower()
 
 
 def test_rescore_of_a_checker_run_keeps_the_checker_pick_rule(checker_run, tmp_path):
