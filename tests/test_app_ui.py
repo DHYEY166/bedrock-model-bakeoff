@@ -30,7 +30,7 @@ def test_sample_button_shows_the_dashboard(tmp_path, monkeypatch):
     assert not at.exception
     text = md_text(at)
     assert "Recommended model" in text and "MOCK" in " ".join(w.value for w in at.warning)
-    assert len(at.get("arrow_vega_lite_chart")) >= 3
+    assert len(at.get("vega_lite_chart")) + len(at.get("arrow_vega_lite_chart")) >= 3   # name differs by version
     assert len(at.dataframe) >= 3          # leaderboard, split table, case matrix
 
 
