@@ -103,7 +103,7 @@ def test_accuracy_exactly_at_the_floor_passes():
 
 def test_floor_uses_exact_match_even_when_the_judge_is_the_correctness_source():
     # cheap is fast and cheap with a high judge score, but its exact match is 50%
-    rows = simple_rows("cheap", [1, 1, 0, 0], 500) + simple_rows("good", [1, 1, 1, 0], 900)
+    rows = simple_rows("cheap", [1, 1, 0, 0], 500) + simple_rows("good", [1, 1, 1, 1], 900)
     judge_rows = [{"model_id": "cheap", "judge_score": 10}] * 4 + [{"model_id": "good", "judge_score": 8}] * 4
     summary, _, _ = scoring.summarize(rows, judge_rows, PRICES, correctness="judge")
     by = {s["model_id"]: s for s in summary}
