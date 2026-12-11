@@ -285,6 +285,43 @@ def render_results(r):
     else:
         st.info("No models to show.")
 
+    # ---------------------------------------------------------- checker
+    comp = explore.checker_comparison(r)
+    if comp:
+        st.markdown(ui.section("Model alone vs with checker",
+                               "Alone: the model's first decision. With checker: the final decision after the policy "
+                               "rules and at most one retry. Unsafe errors are wrong final decisions that are not "
+                               "human_review. Extra human reviews are cases sent to a person that did not need one."),
+                    unsafe_allow_html=True)
+        cframe = pd.DataFrame([{"Model": c["name"],
+                                "Alone (%)": None if c["alone_accuracy"] is None else c["alone_accuracy"] * 100,
+                                "With checker (%)": None if c["accuracy"] is None else c["accuracy"] * 100,
+                                "Unsafe errors": c["unsafe_errors"], "Extra human reviews": c["extra_human_reviews"],
+                                "Automation (%)": None if c["automation_rate"] is None else c["automation_rate"] * 100,
+                                "Checker retries": c["checker_retries"],
+                                "Cost increase (%)": c["cost_increase_pct"],
+                                "p50 increase (%)": c["latency_increase_pct"],
+                                "Passes": "yes" if c["meets_accuracy_floor"] else "no"} for c in comp])
+
+        def color_unsafe(f):
+            css = pd.DataFrame("", index=f.index, columns=f.columns)
+            css.loc[f["Unsafe errors"] > 0, "Unsafe errors"] = f"background-color: {P['danger_soft']}; color: {P['danger']}"
+            css.loc[f["Unsafe errors"] == 0, "Unsafe errors"] = f"background-color: {P['success_soft']}; color: {P['success']}"
+            return css
+        pct = {k: st.column_config.NumberColumn(k.replace(" (%)", ""), format="%.1f%%")
+               for k in ("Alone (%)", "With checker (%)", "Automation (%)")}
+        pct.update({k: st.column_config.NumberColumn(k.replace(" (%)", ""), format="%+.1f%%")
+                    for k in ("Cost increase (%)", "p50 increase (%)")})
+        pct["Unsafe errors"] = st.column_config.NumberColumn("Unsafe errors", format="%d",
+                                                             help="Wrong final decision that is not human_review")
+        show_frame(cframe, cframe.style.apply(color_unsafe, axis=None), pct, height=min(420, 38 + 35 * len(cframe)))
+        cap = r.run.get("max_unsafe") or scoring.DEFAULT_MAX_UNSAFE
+        st.markdown(f'<p class="small-note">Pick rule: unsafe error rate at most {scoring.floor_percent(cap)} and at '
+                    f'least {floor_label(floor)} of the cases a person does not need decided automatically and right. '
+                    'Unsafe errors in the summary row: ' + escape(", ".join(f"{c['name']} {c['unsafe_errors']}"
+                                                                         for c in comp)) + '.</p>',
+                    unsafe_allow_html=True)
+
     # ---------------------------------------------------------- charts
     if board:
         st.markdown(ui.section("Accuracy, cost and speed",
@@ -727,6 +764,9 @@ with tab_run:
     st.markdown(ui.section("Scoring"), unsafe_allow_html=True)
     b1, b2, b3 = st.columns([1, 2, 2])
     use_judge = b1.checkbox("Blind judge", value=False, help="One extra call per case.")
+    with_checker = st.toggle("With checker (dispute task only)", key="with_checker", value=False,
+                             help="Each model also returns the judgment facts with quotes. The triage policy rules "
+                                  "check its answer, give one retry on a disagreement, then send the case to a person.")
     judge_model = b2.text_input("Judge model", value=judge.DEFAULT_JUDGE, disabled=not use_judge)
     correctness = b3.radio("Correctness term", ["accuracy", "judge"], horizontal=True,
                            help="Exact match against labels, or the judge average / 10.")
@@ -790,7 +830,10 @@ with tab_run:
     client, cases = None, []
     if task:
         cases = select_cases(task, int(limit) or None, int(limit) if per_split and limit else None)
-        answer_key = {build_prompt(task, c): task.label_of(c) for c in cases} if mock else None
+        _prompt = build_prompt
+        if st.session_state.get("with_checker"):
+            from bakeoff.policy_check import build_checked_prompt as _prompt
+        answer_key = {_prompt(task, c): task.label_of(c) for c in cases} if mock else None
         try:
             client = clients.runtime_client(region, mock, answer_key=answer_key, labels=task.labels,
                                             answer_field=task.answer_field)
@@ -812,12 +855,13 @@ with tab_run:
     if task and selected:
         est = estimate.estimate_run(task, selected, prices, limit=int(limit) or None,
                                     per_split=int(limit) if per_split and limit else None,
-                                    judge=use_judge, judge_model=judge_model)
+                                    judge=use_judge, judge_model=judge_model, with_checker=with_checker)
         n_calls = len(selected) * len(cases) + (len(cases) if use_judge else 0)
         t = est["total"]
         e1, e2, e3 = st.columns(3)
         e1.markdown(ui.kpi_card("Calls", f"{n_calls:,}", f"{len(selected)} models x {len(cases)} cases"
-                                + (" + blind judge" if use_judge else "")), unsafe_allow_html=True)
+                                + (" + blind judge" if use_judge else "")
+                                + (" + checker retries" if with_checker else "")), unsafe_allow_html=True)
         e2.markdown(ui.kpi_card("Estimated cost", ui.fmt_usd(t["expected"]),
                                 f"Range {ui.fmt_usd(t['low'])} to {ui.fmt_usd(t['high'])}"
                                 + (f". No price for {len(est['unpriced'])} model(s)" if est["unpriced"] else "")),
@@ -871,7 +915,7 @@ with tab_run:
                                    width="stretch")
 
         cfg = runner.RunConfig(max_tokens=int(max_tokens), workers=workers, limit=int(limit) or None,
-                               per_split=int(limit) if per_split and limit else None)
+                               per_split=int(limit) if per_split and limit else None, with_checker=with_checker)
         rows, answers, skipped = runner.run_bakeoff(client, task, selected, prices, cfg, progress)
         st.session_state["run_feed"] = feed.summary()
         skipped.update(failed)
@@ -880,16 +924,23 @@ with tab_run:
         if use_judge and rows:
             bar.progress(1.0, text="Blind judge...")
             judge_rows, judge_cost = judge.run_judge(client, task, cases, ran, answers, prices, judge_model)
-        summary, notes, used = scoring.summarize(rows, judge_rows, prices, correctness, weights)
+        if with_checker:
+            summary, notes, used = scoring.summarize_checked(rows, prices, weights)
+        else:
+            summary, notes, used = scoring.summarize(rows, judge_rows, prices, correctness, weights)
         meta = {"task": task.name, "region": region, "models": ran, "cases": len(cases),
                 "splits": {s: sum(1 for c in cases if task.split_of(c) == s) for s in task.splits()},
                 "max_tokens": int(max_tokens), "judge_model": judge_model if use_judge else None,
                 "correctness": correctness, "weights_requested": weights, "weights_used": used,
-                "prices_source": price_file.get("source", ""), "min_accuracy": scoring.DEFAULT_MIN_ACCURACY}
+                "prices_source": price_file.get("source", ""), "min_accuracy": scoring.DEFAULT_MIN_ACCURACY,
+                "with_checker": bool(with_checker), "max_unsafe": scoring.DEFAULT_MAX_UNSAFE if with_checker else None}
         out_dir = (tempfile.mkdtemp(prefix="bakeoff-") if mock
                    else os.path.join(R.results_base_dir(), time.strftime("ui-%Y%m%d-%H%M%S")))
-        report.write_all(out_dir, rows, answers, summary, notes, used, judge_rows, judge_cost, skipped, mock, meta,
-                         prices)
+        md = report.write_all(out_dir, rows, answers, summary, notes, used, judge_rows, judge_cost, skipped, mock,
+                              meta, prices)
+        if with_checker:
+            with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
+                fh.write(md + "\n" + report.checker_markdown(summary, mock))
         st.session_state["latest_dir"] = out_dir
         st.session_state["source_request"] = LATEST
         st.session_state["flash"] = (f"Run finished and saved to {out_dir}. Open the Results tab to see it."

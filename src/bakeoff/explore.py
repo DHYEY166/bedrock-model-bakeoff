@@ -44,9 +44,14 @@ def what_if(r, weights=None, min_accuracy=None, correctness=None):
         raise ValueError("at least one weight must be above 0")
     floor = s["min_accuracy"] if min_accuracy is None else float(min_accuracy)
     corr = correctness or s["correctness"]
-    summary, notes, _ = scoring.summarize(r.rows, r.judge_rows, R._price_models(), corr, weights, floor)
-    summary = R._normalize(summary)
-    scoring.apply_accuracy_floor(summary, floor)
+    if (r.run or {}).get("with_checker"):
+        cap = float((r.run or {}).get("max_unsafe") or scoring.DEFAULT_MAX_UNSAFE)
+        summary, notes, _ = scoring.summarize_checked(r.rows, R._price_models(), weights, floor, cap)
+        summary = R._normalize(summary)
+    else:
+        summary, notes, _ = scoring.summarize(r.rows, r.judge_rows, R._price_models(), corr, weights, floor)
+        summary = R._normalize(summary)
+        scoring.apply_accuracy_floor(summary, floor)
     return replace(r, summary=summary, notes=notes, min_accuracy=floor)
 
 
@@ -185,3 +190,13 @@ class LiveFeed:
         return {"done": self.done, "total": self.total, "right": self.right, "wrong": self.wrong,
                 "cost_usd": round(self.cost_usd, 6), "elapsed_s": round(self.elapsed_s(now), 1),
                 "skipped": list(self.skipped)}
+
+
+def checker_comparison(r):
+    """One row per model for the model alone vs with checker table. Empty for a normal run."""
+    if not (r.run or {}).get("with_checker"):
+        return []
+    keys = ("alone_accuracy", "accuracy", "unsafe_errors", "extra_human_reviews", "automation_rate",
+            "checker_retries", "cost_increase_pct", "latency_increase_pct", "meets_accuracy_floor")
+    return [dict({"model_id": s["model_id"], "name": R.display_name(s["model_id"])},
+                 **{k: s.get(k) for k in keys}) for s in r.summary]

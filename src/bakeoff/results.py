@@ -16,9 +16,11 @@ from bakeoff.pricing import NO_PRICE, cost_usd, load_prices
 from bakeoff.task import load_task
 
 NUMERIC = ("accuracy", "judge_avg_0_10", "json_valid_first_rate", "true_cost_usd", "cost_per_1k_cases_usd",
-           "latency_p50_ms", "latency_p95_ms", "composite")
+           "latency_p50_ms", "latency_p95_ms", "composite", "alone_accuracy", "unsafe_error_rate",
+           "automation_rate", "automation_coverage", "alone_cost_usd", "cost_increase_pct", "alone_latency_p50_ms",
+           "latency_increase_pct", "max_unsafe_used", "min_accuracy_used")
 INTEGER = ("cases", "labeled_cases", "repair_retries", "invalid_answers", "failed_calls", "input_tokens",
-           "output_tokens")
+           "output_tokens", "unsafe_errors", "extra_human_reviews", "checker_retries")
 
 
 class ResultsNotFound(Exception):
@@ -106,7 +108,14 @@ def load_results(path, source=None):
         min_accuracy = float(run.get("min_accuracy", scoring.DEFAULT_MIN_ACCURACY))
     except (TypeError, ValueError):
         min_accuracy = scoring.DEFAULT_MIN_ACCURACY
-    scoring.apply_accuracy_floor(summary, min_accuracy)
+    if run.get("with_checker"):
+        # The pick rule of a checker run (unsafe errors and automation) is saved in summary.csv.
+        for s in summary:
+            s["meets_accuracy_floor"] = not scoring.below_floor(s)
+        summary.sort(key=lambda s: (not s["meets_accuracy_floor"], s.get("composite") is None,
+                                    -(s.get("composite") or 0), s["model_id"]))
+    else:
+        scoring.apply_accuracy_floor(summary, min_accuracy)
     return Results(
         source=source or p.name, path=str(p), summary=summary, rows=rows, judge_rows=judge_rows, run=run,
         answers=answers, notes=notes, skipped=dict(run.get("skipped") or {}), mock=mock,
@@ -158,7 +167,7 @@ def leaderboard(r):
     floor = r.min_accuracy
     for s in r.summary:
         scored = s.get("composite") is not None
-        under = not scoring.meets_floor(s.get("accuracy"), floor)
+        under = (not s.get("meets_accuracy_floor", True)) if r.run.get("with_checker")             else not scoring.meets_floor(s.get("accuracy"), floor)
         if scored:
             rank += 1
         row = {
@@ -219,6 +228,8 @@ def verdict_text(r):
             if s.get(k) is None:
                 s[k] = NO_PRICE if k in ("true_cost_usd", "cost_per_1k_cases_usd") else ""
         rows.append(s)
+    if r.run.get("with_checker"):
+        return scoring.verdict_checked(rows, r.mock)
     scoring.apply_accuracy_floor(rows, r.min_accuracy)
     return scoring.verdict(rows, r.mock, r.min_accuracy)
 
