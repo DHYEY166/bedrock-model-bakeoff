@@ -25,6 +25,7 @@ A leaderboard tests someone else's task. A single good answer in a playground is
 - **Cost estimate before you spend.** `--estimate` prints a low, expected and high cost with no AWS call. `--max-cost` stops a live run if the expected cost is above your limit.
 - **CLI and a Streamlit UI.** The app shows the winner, a leaderboard, accuracy against cost and latency charts, a per-split view and a case by case drill-down.
 - **Mock mode.** Runs end to end with no AWS account, for trying it out and for CI.
+- **With-checker mode.** Adds the triage policy rules as a safety check around each model, with unsafe error counts and a stricter pick rule. See [With-checker mode](#with-checker-mode).
 
 ## How it works
 
@@ -91,7 +92,7 @@ bakeoff --rescore results/full-run
 bakeoff --rescore results/full-run --min-accuracy 0.95
 ```
 
-With no `--models` or `--pick`, it runs the default lineup in `prices.json`: Amazon Ergo, Nova 2 Lite, gpt-oss-120b, Llama 4 Maverick and Mistral Large 3.
+With no `--models` or `--pick`, it runs the default lineup in `prices.json`: Amazon Ergo, Nova 2 Lite, gpt-oss-120b, gpt-oss-20b, Mistral Large 3, Qwen3 32B and DeepSeek V3.2.
 
 At the `--pick` prompt you can type:
 
@@ -139,6 +140,8 @@ Run it from the repo root so the theme in `.streamlit/config.toml` is applied. T
 
 To read results from another folder, set `BAKEOFF_RESULTS_DIR`.
 
+**Hosted demo.** The app starts with Mock mode on, but a visitor could turn it off. To host a public demo, set `DEMO_MOCK_ONLY=1` (also `true` or `yes`). The toggle is then locked on, and the CLI and the app refuse to create any live Bedrock client, so a demo cannot spend money even if credentials exist on the host. Do not put AWS keys on a public host.
+
 ## Use your own data
 
 Any CSV works. One row per case, an optional ID column, and a label column with the expected answer.
@@ -183,8 +186,11 @@ The judge's own cost is reported on its own line and is not added to any model.
 | `us.amazon.nova-2-lite-v1:0` | $0.33 | $2.75 |
 | `global.amazon.nova-2-lite-v1:0` | $0.30 | $2.50 |
 | `openai.gpt-oss-120b-1:0` | $0.15 | $0.60 |
+| `openai.gpt-oss-20b-1:0` | $0.07 | $0.30 |
 | `us.meta.llama4-maverick-17b-instruct-v1:0` | $0.24 | $0.97 |
 | `mistral.mistral-large-3-675b-instruct` | $0.50 | $1.50 |
+| `qwen.qwen3-32b-v1:0` | $0.15 | $0.60 |
+| `deepseek.v3.2` | $0.62 | $1.85 |
 
 Prices change. Check the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/) before you rely on them, and add any other model you test with the exact ID you call it with.
 
@@ -367,10 +373,6 @@ The tests use fake Bedrock clients and a patched `boto3.client`, so they need no
 - [bedrock-dispute-triage](https://github.com/DHYEY166/bedrock-dispute-triage): the triage agent these cases come from.
 - [model-grand-prix](https://github.com/DHYEY166/model-grand-prix): an earlier web app that races one prompt across Bedrock models side by side. The blind judge and the composite score idea started there.
 
-## License
-
-MIT. See [LICENSE](LICENSE).
-
 
 ## With-checker mode
 
@@ -386,7 +388,7 @@ How it works for each case:
 1. The model decides and, in the same JSON reply, answers the two judgment facts (same_order_duplicate and signed_delivery_proof) with exact quotes.
 2. Code checks every quote against the case text. A missing or made up quote is downgraded (duplicate to unsure, signed proof to no).
 3. The rules P1 to P9 decide the case in the order P3, P9, P8, P1, P5, P4, P6, P2, P7. The rules are read from `src/bakeoff/data/disputes/policy_rules.yaml`, a copy of the triage repo's `data/policy_rules.yaml` that `python -m bakeoff.sync_data --triage ../bedrock-dispute-triage` keeps up to date (`--check` reports drift). `tests/test_checker_mode.py` checks the order against policy.md and, when the triage repo sits next to this one, checks that both engines give the same decision on every bundled case.
-4. Same decision as the model: accepted. Different: one retry that shows the rule result. Still different: the case goes to human_review.
+4. Same decision as the model: accepted. Different: one retry that shows the model its facts (the rules' decision is left out by default, see Retry mode below). Still different: the case goes to human_review.
 
 One difference from the triage app: the triage app asks for the facts in a second call. Here they come in the same reply, which keeps the extra cost small.
 
@@ -405,3 +407,7 @@ Facts is the default because showing the answer inflated some scores. With the c
 ```
 bakeoff --with-checker --retry-mode facts --out-dir results/with-checker-facts --max-cost 5
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
