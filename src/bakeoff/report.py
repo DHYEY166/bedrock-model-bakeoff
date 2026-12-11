@@ -98,7 +98,10 @@ def summary_markdown(summary, notes, weights, rows, mock=False, skipped=None, ju
         lines.append("")
     floor = floor_of(summary)
     cols = [c for c in SUMMARY_COLS if c[0] != "meets_accuracy_floor" or floor > 0]
-    lines.append("| " + " | ".join(h for _, h in cols) + " |")
+    heads = [h for _, h in cols]
+    if checker and heads and heads[-1] == "accuracy floor":
+        heads[-1] = "pick rule"
+    lines.append("| " + " | ".join(heads) + " |")
     lines.append("|" + "---|" * len(cols))
     for s in summary:
         lines.append("| " + " | ".join(_fmt(k, s.get(k, ""), floor, scoring_reason(s) if checker else None)
@@ -175,6 +178,7 @@ def checker_markdown(summary, mock=False):
     """The model alone vs with checker section of summary.md for a --with-checker run."""
     from bakeoff import scoring
     lines = ["## Model alone vs with checker", "",
+             "",
              "Agrees with rules first try is the share of cases where the model's first decision already matched "
              "the rules applied to its own extracted facts. A low value with many retries means the checker did "
              "most of the work. The retry message tells the model the rules' decision and the deciding rule, so a "
