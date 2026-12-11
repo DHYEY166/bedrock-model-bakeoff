@@ -321,7 +321,7 @@ def render_results(r):
             css.loc[f["Unsafe errors"] == 0, "Unsafe errors"] = f"background-color: {P['success_soft']}; color: {P['success']}"
             return css
         pct = {k: st.column_config.NumberColumn(k.replace(" (%)", ""), format="%.1f%%")
-               for k in ("Alone (%)", "With checker (%)", "Automation (%)")}
+               for k in ("Alone (%)", "With checker (%)", "Automation (%)", "Agrees with rules first try (%)")}
         pct.update({k: st.column_config.NumberColumn(k.replace(" (%)", ""), format="%+.1f%%")
                     for k in ("Cost increase (%)", "p50 increase (%)")})
         pct["Unsafe errors"] = st.column_config.NumberColumn("Unsafe errors", format="%d",
