@@ -152,3 +152,9 @@ def test_retry_message_reveals_the_rules_decision():
     rule = pc.RuleDecision("auto_credit", "P2")
     text = build_retry_prompt("request_info", rule, {"same_order_duplicate": {"value": "no"}}, {"amount_usd": "50"})
     assert "Rules decision: auto_credit (rule P2)" in text
+
+
+def test_top_table_header_says_pick_rule_in_checker_mode(checker_run):
+    md = checker_run.joinpath("summary.md").read_text()
+    top = table_after(md, "| model | exact match")
+    assert top[0][-1] == "pick rule"
