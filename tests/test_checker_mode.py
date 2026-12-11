@@ -31,9 +31,8 @@ def test_rules_file_is_bundled_and_synced():
 def test_policy_md_rule_order_matches_the_rules_file():
     text = (DATA_DIR / "disputes" / "policy.md").read_text()
     section = text.split("## Rule order")[1].split("\n## ")[0]
-    found = [p for p in __import__("re").findall(r"\bP\d\b", section)]
-    seen = list(dict.fromkeys(found))
-    assert seen[: len(ORDER)] == ORDER
+    seen = __import__("re").findall(r"^\d+\. (P\d)\b", section, flags=__import__("re").M)
+    assert seen == ORDER
 
 
 @pytest.mark.skipif(not (TRIAGE / "data" / "policy_rules.yaml").exists(), reason="no triage clone next to this repo")
@@ -161,7 +160,7 @@ def test_summarize_checked_reports_safety_and_cost_numbers():
             r("a", "auto_credit", "request_info", "human_review", retry=1),
             r("a", "deny_with_reason", "auto_credit", "auto_credit"),
             r("a", "human_review", "human_review", "human_review")]
-    s = {x["model_id"]: x for x in scoring.summarize_checked(rows, None, max_unsafe=0.01, min_accuracy=0.9)}["a"]
+    s = {x["model_id"]: x for x in scoring.summarize_checked(rows, None, max_unsafe=0.01, min_accuracy=0.9)[0]}["a"]
     assert s["alone_accuracy"] == pytest.approx(0.5)
     assert s["accuracy"] == pytest.approx(0.5)
     assert s["unsafe_errors"] == 1 and s["extra_human_reviews"] == 1
