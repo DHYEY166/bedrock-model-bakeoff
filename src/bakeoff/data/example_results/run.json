@@ -1,0 +1,37 @@
+{
+  "task": "Card dispute triage (synthetic): 40 cases plus 34 holdout cases",
+  "region": "us-east-1",
+  "models": [
+    "us.amazon.ergo-1.0",
+    "us.amazon.nova-2-lite-v1:0",
+    "openai.gpt-oss-120b-1:0",
+    "openai.gpt-oss-20b-1:0",
+    "mistral.mistral-large-3-675b-instruct",
+    "qwen.qwen3-32b-v1:0",
+    "deepseek.v3.2"
+  ],
+  "cases": 74,
+  "splits": {
+    "original": 40,
+    "holdout": 34
+  },
+  "dataset": "all",
+  "max_tokens": 8192,
+  "judge_model": "us.amazon.nova-2-lite-v1:0",
+  "correctness": "accuracy",
+  "weights_requested": {
+    "correctness": 0.6,
+    "cost": 0.2,
+    "latency": 0.2
+  },
+  "weights_used": {
+    "correctness": 0.6,
+    "cost": 0.2,
+    "latency": 0.2
+  },
+  "prices_source": "AWS Price List bulk file AmazonBedrock (version 20261204184017, publicationDate 2026-12-04T18:40:17Z), https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json , region us-east-1, on-demand rows without the flex, priority, batch and global suffixes. Model IDs and Regions checked on each model card listed under model_card. Ergo also matches https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+  "seconds": 0.0,
+  "mock": true,
+  "skipped": {},
+  "judge_cost_usd": 0.041872
+}

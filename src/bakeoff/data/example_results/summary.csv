@@ -1,0 +1,8 @@
+model_id,cases,labeled_cases,accuracy,judge_avg_0_10,json_valid_first_rate,repair_retries,invalid_answers,failed_calls,input_tokens,output_tokens,true_cost_usd,cost_per_1k_cases_usd,latency_p50_ms,latency_p95_ms,cases_original,accuracy_original,cases_holdout,accuracy_holdout,composite,correctness_source
+openai.gpt-oss-20b-1:0,74,74,0.9054,6.97,0.9595,3,0,0,60122,17022,0.009315,0.1259,2113,3482,40,0.875,34,0.9412,0.803,accuracy
+openai.gpt-oss-120b-1:0,74,74,0.7027,6.82,0.9189,6,0,0,62618,14574,0.018137,0.2451,631,1189,40,0.625,34,0.7941,0.7243,accuracy
+us.amazon.nova-2-lite-v1:0,74,74,0.8378,6.99,0.9595,3,0,0,60143,7731,0.041107,0.5555,1328,2037,40,0.775,34,0.9118,0.643,accuracy
+deepseek.v3.2,74,74,0.8514,6.49,0.9459,4,0,0,60967,10642,0.057487,0.7769,3233,5297,40,0.85,34,0.8529,0.5823,accuracy
+qwen.qwen3-32b-v1:0,74,74,0.7162,6.55,1.0,0,0,0,57649,13622,0.016821,0.2273,3175,4537,40,0.7,34,0.7353,0.5802,accuracy
+us.amazon.ergo-1.0,74,74,0.8378,6.38,0.9054,7,0,0,63431,4702,0.085291,1.1526,3421,6824,40,0.8,34,0.8824,0.5614,accuracy
+mistral.mistral-large-3-675b-instruct,74,74,0.7162,7.22,0.9865,1,0,0,58472,16815,0.054458,0.7359,2272,3211,40,0.65,34,0.7941,0.5195,accuracy

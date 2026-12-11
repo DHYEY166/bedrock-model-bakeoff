@@ -4,7 +4,7 @@ Pick the Amazon Bedrock model that should run your task, using your own cases, y
 
 You give it a CSV of cases with the expected answers and a policy file. It sends every case to every model you choose, with the same prompt and settings. Then it scores each model on accuracy, valid JSON, true cost and latency, and names the model to ship.
 
-The bundled example is the card dispute triage task from [bedrock-dispute-triage](https://github.com/DHYEY166/bedrock-dispute-triage): 40 synthetic disputes, a 9 clause policy, one JSON decision per case.
+The bundled example is the card dispute triage task from [bedrock-dispute-triage](https://github.com/DHYEY166/bedrock-dispute-triage): 74 synthetic disputes (40 original cases and 34 holdout cases the policy was not written from), the triage policy, one JSON decision per case. The label rationale and case kind columns of the holdout file are never sent to a model.
 
 ## Why
 
@@ -20,7 +20,9 @@ A leaderboard tests someone else's task. A single good answer in a playground is
 - **Latency p50 and p95** per model.
 - **Composite score and verdict.** 0.6 correctness + 0.2 cost + 0.2 latency by default. The weights are yours to change.
 - **Any task.** Bring any CSV with an input and a label column, plus a policy or prompt file.
-- **CLI and a Streamlit UI.**
+- **Original and holdout results.** The summary and the app show accuracy for each split, so you can see whether a model only learned the original cases.
+- **Cost estimate before you spend.** `--estimate` prints a low, expected and high cost with no AWS call. `--max-cost` stops a live run if the expected cost is above your limit.
+- **CLI and a Streamlit UI.** The app shows the winner, a leaderboard, accuracy against cost and latency charts, a per-split view and a case by case drill-down.
 - **Mock mode.** Runs end to end with no AWS account, for trying it out and for CI.
 
 ## How it works
@@ -61,7 +63,7 @@ Mock mode uses a fixed sample model list and fake answers, tokens and timings. I
 bakeoff --mock --list-models
 bakeoff --mock --pick
 bakeoff --mock --models us.amazon.ergo-1.0,openai.gpt-oss-120b-1:0,cohere.command-r-plus-v1:0 --judge
-streamlit run app/streamlit_app.py      # mock mode is on by default in the sidebar
+streamlit run app/streamlit_app.py      # run from the repo root so .streamlit/config.toml is used
 ```
 
 In mock mode, Anthropic models pretend to return AccessDenied so you can see how skipped models are reported.
@@ -107,6 +109,10 @@ Main options:
 | `--no-global` | hide `global.` inference profiles |
 | `--check-access` | one tiny call per model first, skip the ones you cannot call |
 | `--limit N` | only the first N cases |
+| `--per-split N` | the first N cases of each split (a cheap smoke test that covers both) |
+| `--dataset all\|original\|holdout` | which cases to run (default `all`, 74 cases) |
+| `--estimate` | print the cost estimate and exit, no AWS call |
+| `--max-cost USD` | refuse a live run when the expected cost is above this |
 | `--judge`, `--judge-model` | add the blind judge (default `us.amazon.nova-2-lite-v1:0`) |
 | `--correctness accuracy\|judge` | which correctness term goes into the composite |
 | `--weights 0.6,0.2,0.2` | correctness, cost, latency |
@@ -122,7 +128,9 @@ Main options:
 streamlit run app/streamlit_app.py
 ```
 
-Turn off "Mock mode" in the sidebar to use your AWS credentials. Models are shown in one expandable list per company. Pick models from each list, tick "All <company> models", or type a selection the same way as the CLI. Then run, and see the verdict, the summary table, charts for accuracy, cost and latency, and download buttons for the results.
+Run it from the repo root so the theme in `.streamlit/config.toml` is applied. The Results tab reads any results folder (it lists the ones under `results/`), shows a sample run if you have none, and has a friendly empty state. The Run tab starts a bake-off. Turn off "Mock mode" there to use your AWS credentials. Models are shown in one expandable list per company. Pick models from each list, tick "All <company> models", or type a selection the same way as the CLI. Then run, and see the verdict, the leaderboard, charts for accuracy, cost and latency, original against holdout accuracy, a case explorer with each model's answer next to the label, and download buttons for the results. The colors and fonts are written down in [docs/design.md](docs/design.md) so another app can match them.
+
+To read results from another folder, set `BAKEOFF_RESULTS_DIR`.
 
 ## Use your own data
 
@@ -159,7 +167,7 @@ The judge's own cost is reported on its own line and is not added to any model.
 
 ## Prices
 
-[`src/bakeoff/data/prices.json`](src/bakeoff/data/prices.json) holds us-east-1 Standard on-demand list prices per 1M tokens, taken from the AWS Price List file for Amazon Bedrock (published Dec 8, 2026):
+[`src/bakeoff/data/prices.json`](src/bakeoff/data/prices.json) holds us-east-1 Standard on-demand list prices per 1M tokens, taken from the AWS Price List file for Amazon Bedrock (version 20261204184017, retrieved Dec 11, 2026):
 
 | Model ID | Input | Output |
 |---|---|---|
@@ -173,6 +181,8 @@ The judge's own cost is reported on its own line and is not added to any model.
 
 Prices change. Check the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/) before you rely on them, and add any other model you test with the exact ID you call it with.
 
+The default lineup for the 74 case run is Amazon Ergo 1.0, Amazon Nova 2 Lite, OpenAI gpt-oss-120b and gpt-oss-20b, Mistral Large 3, Qwen3 32B and DeepSeek V3.2. `prices.json` also carries the source URL and model card for each one, and prices for Amazon Nova Pro and Llama 4 Maverick (a Legacy model, so run `--check-access` first).
+
 ## Output
 
 Results go to `results/` (or `--out-dir`):
@@ -184,7 +194,8 @@ Results go to `results/` (or `--out-dir`):
 | `rows.csv` | one row per model per case: answer, label, tokens, cost, latency, retry, error |
 | `judge.csv` | blind judge scores (with `--judge`) |
 | `answers.json` | the raw replies |
-| `run.json` | settings for the run, skipped models, judge cost |
+| `run.json` | settings for the run, splits, skipped models, judge cost |
+| `by_split.csv` | accuracy of each model on each split |
 
 ## Sample output (MOCK)
 
@@ -277,13 +288,34 @@ bakeoff --list-models
 bakeoff --check-access --models us.amazon.ergo-1.0,openai.gpt-oss-120b-1:0 --limit 3
 ```
 
+## The 74 case run
+
+Sync the cases and policy from the triage repo when it changes (this copies the policy without its tools section, the 40 cases and the 34 holdout cases):
+
+```bash
+python -m bakeoff.sync_data --triage ../bedrock-dispute-triage
+python -m bakeoff.sync_data --triage ../bedrock-dispute-triage --check   # exit 1 if the copies are stale
+```
+
+Then:
+
+```bash
+export AWS_PROFILE=cb-builder AWS_REGION=us-east-1
+bakeoff --estimate --judge                                              # no AWS call
+bakeoff --check-access --per-split 3 --judge --out-dir results/smoke   # small smoke test
+bakeoff --judge --out-dir results/full-run --max-cost 5                # all 74 cases
+```
+
+The estimate for the default lineup plus the judge is about $0.64 low, $1.15 expected and $2.91 high. These come from stated token assumptions (`bakeoff --estimate` prints them) and list prices, not from a measured run. Check the real cost in `summary.md` after the smoke test.
+
 ## Cost warning
 
 Every selected model runs every case. With `--judge` there is one more call per case. The tool prints the number of calls before it starts and asks before running more than 8 models (`--yes` skips the question). Start with `--limit 3` or `--limit 5`, look at the cost in `summary.md`, then do the full run. Reasoning models can write thousands of output tokens per case, so output price matters more than it looks. Check Cost Explorer after your first run.
 
 ## Honest limits
 
-- 40 synthetic cases is a small sample. One case moves accuracy by 2.5 points. p95 over 40 cases is close to the slowest case.
+- 74 synthetic cases is a small sample. One case moves accuracy by about 1.4 points, and by 2.5 points on the 40 original cases or 2.9 on the 34 holdout cases. p95 over this many cases is close to the slowest case.
+- The holdout cases come from the same generator as the original ones, so a good holdout score does not prove a model works on real disputes.
 - The bundled labels come from a rule checker written for the synthetic data. Some policy clauses overlap. The rule order is stated in the "Rule order" section of the bundled policy, so the models and the checker use the same order. Read the most common mistakes in `summary.md` before blaming a model.
 - The judge is a model too. It can reward a wrong decision that sounds good, and it may favor answers in its own style. Nova 2 Lite as the default judge is also one of the contenders. Use the judge next to exact match, not instead of it.
 - Latency is measured from your machine, so network distance counts. Cross-Region profiles add routing. Throttled calls are retried by the SDK (up to 4 attempts) and that time counts as latency. Parallel calls (`--workers`) can cause throttling on low quotas.
@@ -303,9 +335,15 @@ src/bakeoff/
   scoring.py   accuracy, true cost, p50/p95, composite, verdict
   report.py    Markdown, CSV and JSON output
   mock.py      fake Bedrock clients for --mock and tests
+  estimate.py  cost estimate from token assumptions and list prices
+  sync_data.py copy cases and policy from the triage repo
+  results.py   read results folders for the app (leaderboard, per-split, per-case)
+  ui/          theme, components and charts for the app
   cli.py       the bakeoff command
-  data/        prices.json and the bundled dispute task
+  data/        prices.json, the bundled dispute tasks and an example (mock) run
 app/streamlit_app.py
+.streamlit/config.toml
+docs/design.md
 tests/
 ```
 

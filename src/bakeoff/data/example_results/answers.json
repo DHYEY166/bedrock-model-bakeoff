@@ -1,0 +1,2592 @@
+[
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1001",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.67, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1002",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1003",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1004",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1005",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1006",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.71, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1007",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1008",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.61, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1009",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1010",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1011",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.83, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1012",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1013",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.57, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1014",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.58, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1016",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.56, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1019",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1020",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.59, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1021",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1022",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.84, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1023",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1024",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1025",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1026",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1027",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.66, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1028",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.57, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1029",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1030",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.92, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.79, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.51, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1033",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1035",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.59, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1036",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1037",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.67, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1038",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1039",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.95, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "D-1040",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2001",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.58, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2002",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.57, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2003",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2004",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.77, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2005",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.79, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2006",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.66, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2007",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.89, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2008",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.5, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2009",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2010",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.84, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2011",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2012",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2013",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2014",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2016",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2019",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2020",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2021",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.77, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2022",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2023",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2024",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.91, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2025",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2026",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2027",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2028",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2029",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2030",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2033",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.ergo-1.0",
+  "case_id": "H-2034",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1001",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1002",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1003",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1004",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.61, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1005",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.57, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1006",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1007",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1008",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.51, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1009",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1010",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.59, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1011",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1012",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.9, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1013",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1014",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.83, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1015",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1016",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.56, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1017",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1019",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.63, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1020",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1021",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.91, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1022",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1023",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.84, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1024",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1025",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1026",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1027",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1028",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.58, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1029",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1030",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.86, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1032",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.9, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1033",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.9, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1035",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.91, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1036",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.5, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1037",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1038",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.8, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1039",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.56, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "D-1040",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2001",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.61, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2002",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.66, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2003",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2004",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2005",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2006",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2007",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2008",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2009",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2010",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2011",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.91, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2012",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2013",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.71, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2014",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2016",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.56, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2019",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.63, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2020",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2021",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2022",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.94, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2023",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2024",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2025",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.62, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2026",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2027",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.59, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2028",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.67, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2029",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2030",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2032",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.89, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2033",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "case_id": "H-2034",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.8, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1001",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1002",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1003",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1004",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.61, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1005",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.58, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1006",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.94, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1007",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1008",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1009",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1010",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.83, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1011",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.62, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1012",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.62, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1013",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1014",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.92, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1016",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.57, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1019",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1020",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1021",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.9, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1022",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1023",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.91, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1024",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.67, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1025",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.84, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1026",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.77, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1027",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1028",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1029",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.77, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1030",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.79, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1031",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.59, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.61, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1033",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.59, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1035",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1036",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1037",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1038",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.86, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1039",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "D-1040",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.57, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2001",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2002",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.84, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2003",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2004",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2005",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.56, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2006",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2007",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2008",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.63, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2009",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.56, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2010",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.89, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2011",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2012",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.86, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2013",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.83, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2014",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.86, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2016",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2018",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.89, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2019",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.83, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2020",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2021",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2022",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2023",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2024",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2025",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2026",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2027",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2028",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2029",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.8, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2030",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.66, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2033",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.66, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "case_id": "H-2034",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1001",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.78, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1002",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1003",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1004",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1005",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.66, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1006",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.63, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1007",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1008",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1009",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1010",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1011",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.51, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1012",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1013",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1014",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.78, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.62, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1016",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1019",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.66, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1020",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.63, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1021",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1022",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1023",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1024",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.57, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1025",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1026",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1027",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1028",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1029",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1030",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.61, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1033",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1035",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1036",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.62, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1037",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1038",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.89, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1039",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "D-1040",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2001",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2002",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2003",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.86, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2004",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2005",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.84, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2006",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.91, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2007",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2008",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2009",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2010",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.57, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2011",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.8, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2012",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2013",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2014",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.94, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2016",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.63, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2019",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2020",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2021",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2022",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2023",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2024",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2025",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2026",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2027",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2028",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.9, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2029",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2030",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.66, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2033",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "openai.gpt-oss-20b-1:0",
+  "case_id": "H-2034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1001",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.62, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1002",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1003",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1004",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.77, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1005",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1006",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1007",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.71, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1008",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1009",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1010",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.9, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1011",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.71, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1012",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1013",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.91, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1014",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.59, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1016",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.62, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1018",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1019",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.79, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1020",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1021",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1022",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.5, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1023",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.61, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1024",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.71, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1025",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1026",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.61, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1027",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.67, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1028",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.77, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1029",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.78, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1030",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.86, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1033",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.63, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1035",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1036",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1037",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1038",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1039",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.51, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "D-1040",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2001",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.89, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2002",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2003",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2004",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.59, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2005",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.78, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2006",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.89, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2007",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2008",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2009",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2010",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2011",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2012",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2013",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2014",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.92, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2016",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2019",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2020",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.78, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2021",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.94, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2022",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2023",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.84, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2024",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2025",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.86, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2026",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2027",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2028",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2029",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2030",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.61, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.51, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.58, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2033",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "case_id": "H-2034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.77, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1001",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.84, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1002",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.51, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1003",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1004",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.94, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1005",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.94, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1006",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.95, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1007",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1008",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1009",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.92, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1010",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1011",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1012",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.77, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1013",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1014",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1016",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.79, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1019",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1020",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.79, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1021",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1022",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1023",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1024",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.57, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1025",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.63, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1026",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1027",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.77, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1028",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1029",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.82, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1030",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1031",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.67, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1033",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1035",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.8, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1036",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1037",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1038",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.5, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1039",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.58, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "D-1040",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.59, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2001",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.56, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2002",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2003",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2004",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2005",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2006",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.9, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2007",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2008",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2009",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2010",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2011",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.79, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2012",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.58, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2013",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2014",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.71, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2016",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.67, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.86, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2018",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2019",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.86, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2020",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.95, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2021",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2022",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2023",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2024",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2025",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.59, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2026",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.51, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2027",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2028",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2029",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.83, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2030",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2032",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2033",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.89, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "case_id": "H-2034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.56, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1001",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1002",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1003",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1004",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.95, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1005",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1006",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1007",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.91, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1008",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1009",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1010",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1011",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.56, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1012",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.64, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1013",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1014",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.94, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1016",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.71, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.91, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.88, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1019",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.78, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1020",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1021",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1022",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.89, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1023",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1024",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.92, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1025",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1026",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.79, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1027",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.57, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1028",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.92, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1029",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1030",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.75, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1033",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.94, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1035",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1036",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.72, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1037",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.94, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1038",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.6, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1039",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.83, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "D-1040",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.91, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2001",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.66, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2002",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.71, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2003",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.61, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2004",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2005",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.51, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2006",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.66, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2007",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.68, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2008",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.92, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2009",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.74, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2010",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.76, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2011",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.55, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2012",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.7, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2013",
+  "answer": "{\"decision\": \"deny_with_reason\", \"confidence\": 0.87, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2014",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2015",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.85, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2016",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.62, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2017",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.79, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2018",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2019",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.67, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2020",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2021",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.71, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2022",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.81, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2023",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.69, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2024",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.54, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2025",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.73, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2026",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.52, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2027",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.8, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2028",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.63, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2029",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2030",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.63, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2031",
+  "answer": "{\"decision\": \"escalate_fraud\", \"confidence\": 0.65, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2032",
+  "answer": "{\"decision\": \"auto_credit\", \"confidence\": 0.53, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2033",
+  "answer": "{\"decision\": \"request_info\", \"confidence\": 0.93, \"reason\": \"Mock answer for testing only.\"}"
+ },
+ {
+  "model_id": "deepseek.v3.2",
+  "case_id": "H-2034",
+  "answer": "{\"decision\": \"human_review\", \"confidence\": 0.89, \"reason\": \"Mock answer for testing only.\"}"
+ }
+]
