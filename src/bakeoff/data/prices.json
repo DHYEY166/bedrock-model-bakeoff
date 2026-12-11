@@ -3,20 +3,34 @@
   "unit": "per 1M tokens",
   "region": "us-east-1",
   "tier": "Standard on-demand",
-  "source": "AWS Price List bulk file AmazonBedrock (publicationDate 2026-12-08T13:12:52Z), https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json ; Ergo also matches the model card https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
-  "retrieved_at": "2026-12-09",
-  "note": "Standard on-demand list prices in us-east-1. us. geo profiles use the us-east-1 Standard row. global. profiles are cheaper. Prices change: check the Bedrock pricing page and Cost Explorer after a small run. Add any model you test here, with input and output USD per 1M tokens.",
+  "source": "AWS Price List bulk file AmazonBedrock (version 20261204184017, publicationDate 2026-12-04T18:40:17Z), https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json , region us-east-1, on-demand rows without the flex, priority, batch and global suffixes. Model IDs and Regions checked on each model card listed under model_card. Ergo also matches https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+  "retrieved_at": "2026-12-11",
+  "note": "Standard on-demand list prices in us-east-1. us. geo profiles use the us-east-1 Standard row. global. profiles are cheaper. Prices change: check the Bedrock pricing page and Cost Explorer after a small run. Add any model you test here, with input and output USD per 1M tokens. The name, provider, model_card, price_rows and note keys are for people and the UI. Only input and output are used for cost.",
   "contenders": [
     "us.amazon.ergo-1.0",
     "us.amazon.nova-2-lite-v1:0",
     "openai.gpt-oss-120b-1:0",
-    "us.meta.llama4-maverick-17b-instruct-v1:0",
-    "mistral.mistral-large-3-675b-instruct"
+    "openai.gpt-oss-20b-1:0",
+    "mistral.mistral-large-3-675b-instruct",
+    "qwen.qwen3-32b-v1:0",
+    "deepseek.v3.2"
+  ],
+  "extras": [
+    "us.amazon.nova-pro-v1:0",
+    "us.meta.llama4-maverick-17b-instruct-v1:0"
   ],
   "models": {
     "us.amazon.ergo-1.0": {
       "input": 1.1,
-      "output": 3.3
+      "output": 3.3,
+      "name": "Amazon Ergo 1.0",
+      "provider": "Amazon",
+      "model_card": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "price_rows": {
+        "input": "USE1-amazon.ergo-1.0-mantle-input-tokens-standard",
+        "output": "USE1-amazon.ergo-1.0-mantle-output-tokens-standard"
+      },
+      "note": "US Geo inference profile. Priced at the us-east-1 Standard row."
     },
     "global.amazon.ergo-1.0": {
       "input": 1,
@@ -24,7 +38,15 @@
     },
     "us.amazon.nova-2-lite-v1:0": {
       "input": 0.33,
-      "output": 2.75
+      "output": 2.75,
+      "name": "Nova 2 Lite",
+      "provider": "Amazon",
+      "model_card": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html",
+      "price_rows": {
+        "input": "USE1-Nova2.0Lite-input-tokens",
+        "output": "USE1-Nova2.0Lite-output-tokens"
+      },
+      "note": "US Geo inference profile. Also the default blind judge."
     },
     "global.amazon.nova-2-lite-v1:0": {
       "input": 0.3,
@@ -32,15 +54,84 @@
     },
     "openai.gpt-oss-120b-1:0": {
       "input": 0.15,
-      "output": 0.6
+      "output": 0.6,
+      "name": "gpt-oss-120b",
+      "provider": "OpenAI",
+      "model_card": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-120b.html",
+      "price_rows": {
+        "input": "USE1-gpt-oss-120b-input-tokens",
+        "output": "USE1-openai.gpt-oss-120b-mantle-output-tokens-standard"
+      }
     },
-    "us.meta.llama4-maverick-17b-instruct-v1:0": {
-      "input": 0.24,
-      "output": 0.97
+    "openai.gpt-oss-20b-1:0": {
+      "input": 0.07,
+      "output": 0.3,
+      "name": "gpt-oss-20b",
+      "provider": "OpenAI",
+      "model_card": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-20b.html",
+      "price_rows": {
+        "input": "USE1-openai.gpt-oss-20b-mantle-input-tokens-standard",
+        "output": "USE1-openai.gpt-oss-20b-mantle-output-tokens-standard"
+      }
     },
     "mistral.mistral-large-3-675b-instruct": {
       "input": 0.5,
-      "output": 1.5
+      "output": 1.5,
+      "name": "Mistral Large 3",
+      "provider": "Mistral AI",
+      "model_card": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-mistral-large-3.html",
+      "price_rows": {
+        "input": "USE1-Mistral-Large-3-675b-Instruct-input-tokens",
+        "output": "USE1-Mistral-Large-3-675b-Instruct-output-tokens"
+      }
+    },
+    "qwen.qwen3-32b-v1:0": {
+      "input": 0.15,
+      "output": 0.6,
+      "name": "Qwen3 32B",
+      "provider": "Qwen",
+      "model_card": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-32b.html",
+      "price_rows": {
+        "input": "USE1-Qwen3-32B-input-tokens",
+        "output": "USE1-Qwen3-32B-output-tokens"
+      },
+      "note": "Model card lists 8K max output tokens."
+    },
+    "deepseek.v3.2": {
+      "input": 0.62,
+      "output": 1.85,
+      "name": "DeepSeek V3.2",
+      "provider": "DeepSeek",
+      "model_card": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-deepseek-deepseek-v3-2.html",
+      "price_rows": {
+        "input": "USE1-deepseek.v3.2-mantle-input-tokens-standard",
+        "output": "USE1-deepseek.v3.2-mantle-output-tokens-standard"
+      },
+      "note": "Model card lists 8K max output tokens."
+    },
+    "us.amazon.nova-pro-v1:0": {
+      "input": 0.8,
+      "output": 3.2,
+      "name": "Nova Pro",
+      "provider": "Amazon",
+      "model_card": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-pro.html",
+      "price_rows": {
+        "input": "USE1-NovaPro-input-tokens",
+        "output": "USE1-NovaPro-output-tokens"
+      },
+      "note": "US Geo inference profile. Priced at the us-east-1 Standard row."
+    },
+    "us.meta.llama4-maverick-17b-instruct-v1:0": {
+      "input": 0.24,
+      "output": 0.97,
+      "name": "Llama 4 Maverick 17B",
+      "provider": "Meta",
+      "model_card": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-maverick-17b-instruct.html",
+      "price_rows": {
+        "input": "USE1-Llama4-Maverick-17B-input-tokens",
+        "output": "USE1-Llama4-Maverick-17B-output-tokens"
+      },
+      "note": "Model card lifecycle: Legacy (EOL date March 30, 2027). Inactive accounts can lose access to Legacy models, so run --check-access first."
     }
   }
 }
