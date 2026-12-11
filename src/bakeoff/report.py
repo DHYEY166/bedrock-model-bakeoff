@@ -31,7 +31,9 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def _fmt(key, v, floor=DEFAULT_MIN_ACCURACY):
+def _fmt(key, v, floor=DEFAULT_MIN_ACCURACY, reason=None):
+    if key == "meets_accuracy_floor" and reason is not None:
+        return reason
     if key == "meets_accuracy_floor":
         if floor <= 0:
             return "no floor"
@@ -43,7 +45,7 @@ def _fmt(key, v, floor=DEFAULT_MIN_ACCURACY):
     return "" if v is None else str(v)
 
 
-def split_markdown(summary, rows):
+def split_markdown(summary, rows, checker=False):
     """A table of accuracy per split, or an empty list when the run has no splits."""
     names = splits_in(rows)
     if not names:
@@ -65,13 +67,27 @@ def split_markdown(summary, rows):
             both = all(a not in ("", None) for a in accs)
             cells.append(f"{(float(accs[1]) - float(accs[0])) * 100:+.1f} pts" if both else "n/a")
         if floor > 0:
-            cells.append(_fmt("meets_accuracy_floor", s.get("meets_accuracy_floor"), floor))
+            cells.append(_fmt("meets_accuracy_floor", s.get("meets_accuracy_floor"), floor,
+                              scoring_reason(s) if checker else None))
         lines.append("| " + " | ".join(cells) + " |")
+    if checker and floor > 0:
+        head[head.index("accuracy floor")] = "pick rule"
+        for k, line in enumerate(lines):
+            if line.startswith("| model |") and line.endswith("| accuracy floor |"):
+                lines[k] = line[: -len("accuracy floor |")] + "pick rule |"
+    if checker:
+        lines[lines.index("### Results by split") + 2] = lines[lines.index("### Results by split") + 2] + \
+            " The last column shows whether the model passes the checker pick rule, and why not."
     return lines
 
 
+def scoring_reason(s):
+    from bakeoff.scoring import checker_fail_reason
+    return s.get("floor_reason") or checker_fail_reason(s)
+
+
 def summary_markdown(summary, notes, weights, rows, mock=False, skipped=None, judge_cost=None,
-                     task_name="", region=""):
+                     task_name="", region="", checker=False):
     lines = []
     if mock:
         lines += [f"> {MOCK_BANNER}", ""]
@@ -85,9 +101,17 @@ def summary_markdown(summary, notes, weights, rows, mock=False, skipped=None, ju
     lines.append("| " + " | ".join(h for _, h in cols) + " |")
     lines.append("|" + "---|" * len(cols))
     for s in summary:
-        lines.append("| " + " | ".join(_fmt(k, s.get(k, ""), floor) for k, _ in cols) + " |")
+        lines.append("| " + " | ".join(_fmt(k, s.get(k, ""), floor, scoring_reason(s) if checker else None)
+                                       for k, _ in cols) + " |")
     lines.append("")
-    if floor > 0 and summary:
+    if checker and summary:
+        cap = summary[0].get("max_unsafe_used") or 0.01
+        lines.append(f"Pick rule column: a model can be picked only with an unsafe error rate of at most "
+                     f"{floor_percent(float(cap))} and at least {floor_percent(floor)} of the cases a person does not "
+                     "need decided automatically and right. The verdict is at the end, under Model alone vs with "
+                     "checker.")
+        lines.append("")
+    elif floor > 0 and summary:
         lines.append(f"Accuracy floor: {floor_percent(floor)}. A model below the floor is listed after the models "
                      "that pass it and cannot be picked to ship. The floor uses exact match accuracy.")
         lines.append("")
@@ -95,8 +119,9 @@ def summary_markdown(summary, notes, weights, rows, mock=False, skipped=None, ju
     lines.append(f"Composite weights used: {w or 'none'}. Correctness source: "
                  f"{summary[0]['correctness_source'] if summary else 'n/a'}.")
     lines.append("")
-    lines.append(f"**{verdict(summary, mock)}**")
-    lines += split_markdown(summary, rows)
+    if not checker:
+        lines.append(f"**{verdict(summary, mock)}**")
+    lines += split_markdown(summary, rows, checker)
     for n in notes:
         lines += ["", f"Note: {n}"]
     if judge_cost is not None:
@@ -128,8 +153,11 @@ def write_all(out_dir, rows, answers, summary, notes, weights, judge_rows=None, 
     meta.update({"mock": mock, "skipped": skipped or {}, "judge_cost_usd": judge_cost})
     with open(os.path.join(out_dir, "run.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
+    checked = bool(meta.get("with_checker"))
     md = summary_markdown(summary, notes, weights, rows, mock, skipped, judge_cost,
-                          meta.get("task", ""), meta.get("region", ""))
+                          meta.get("task", ""), meta.get("region", ""), checker=checked)
+    if checked:
+        md = md + "\n" + checker_markdown(summary, mock)
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as f:
         f.write(md)
     return md
@@ -147,16 +175,21 @@ def checker_markdown(summary, mock=False):
     """The model alone vs with checker section of summary.md for a --with-checker run."""
     from bakeoff import scoring
     lines = ["## Model alone vs with checker", "",
+             "Agrees with rules first try is the share of cases where the model's first decision already matched "
+             "the rules applied to its own extracted facts. A low value with many retries means the checker did "
+             "most of the work. The retry message tells the model the rules' decision and the deciding rule, so a "
+             "model can pass the retry by copying that decision.",
              "Model alone is the decision the model gave in its first reply. With checker is the final decision "
              "after the policy rules and at most one retry. An unsafe error is a wrong final decision that is not "
              "human_review. An extra human review is a case sent to a person when the label is not human_review.", "",
              "| model | alone accuracy | with checker accuracy | Unsafe errors | extra human reviews | automation | "
-             "checker retries | cost increase | p50 latency increase | passes |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "checker retries | agrees with rules first try | cost increase | p50 latency increase | passes |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     for s in summary:
         lines.append(f"| {s['model_id']} | {_p(s.get('alone_accuracy'))} | {_p(s.get('accuracy'))} | "
                      f"{s.get('unsafe_errors', '')} | {s.get('extra_human_reviews', '')} | "
                      f"{_p(s.get('automation_rate'))} | {s.get('checker_retries', '')} | "
+                     f"{_p(s.get('agrees_rules_first'))} | "
                      f"{_inc(s.get('cost_increase_pct'))} | {_inc(s.get('latency_increase_pct'))} | "
                      f"{'yes' if s.get('meets_accuracy_floor') else 'no'} |")
     if summary:

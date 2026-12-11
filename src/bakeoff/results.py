@@ -18,7 +18,7 @@ from bakeoff.task import load_task
 NUMERIC = ("accuracy", "judge_avg_0_10", "json_valid_first_rate", "true_cost_usd", "cost_per_1k_cases_usd",
            "latency_p50_ms", "latency_p95_ms", "composite", "alone_accuracy", "unsafe_error_rate",
            "automation_rate", "automation_coverage", "alone_cost_usd", "cost_increase_pct", "alone_latency_p50_ms",
-           "latency_increase_pct", "max_unsafe_used", "min_accuracy_used")
+           "latency_increase_pct", "max_unsafe_used", "agrees_rules_first", "min_accuracy_used")
 INTEGER = ("cases", "labeled_cases", "repair_retries", "invalid_answers", "failed_calls", "input_tokens",
            "output_tokens", "unsafe_errors", "extra_human_reviews", "checker_retries")
 
@@ -112,6 +112,7 @@ def load_results(path, source=None):
         # The pick rule of a checker run (unsafe errors and automation) is saved in summary.csv.
         for s in summary:
             s["meets_accuracy_floor"] = not scoring.below_floor(s)
+        scoring.add_checker_reasons(summary)
         summary.sort(key=lambda s: (not s["meets_accuracy_floor"], s.get("composite") is None,
                                     -(s.get("composite") or 0), s["model_id"]))
     else:
@@ -173,7 +174,10 @@ def leaderboard(r):
         row = {
             "rank": rank if scored else None,
             "is_winner": scored and not under and rank == 1, "model_id": s["model_id"],
-            "below_floor": under, "floor_note": f"below {scoring.floor_percent(floor)} floor" if under else "",
+            "below_floor": under,
+            "floor_note": (s.get("floor_reason") or scoring.checker_fail_reason(s, floor)
+                           if r.run.get("with_checker") else f"below {scoring.floor_percent(floor)} floor")
+            if under else "",
             "name": display_name(s["model_id"]), "provider": provider_of(s["model_id"]),
             "composite": s.get("composite"), "accuracy": s.get("accuracy"), "judge": s.get("judge_avg_0_10"),
             "json_valid": s.get("json_valid_first_rate"), "cost_total": s.get("true_cost_usd"),

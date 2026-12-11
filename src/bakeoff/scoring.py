@@ -305,6 +305,8 @@ def summarize_checked(rows, prices=None, weights=None, min_accuracy=DEFAULT_MIN_
         lat = [float(r["latency_ms"]) for r in by_model[s["model_id"]] if _num(r.get("latency_ms"))]
         s.update({
             "alone_accuracy": round(sum(int(r.get("model_match") or 0) for r in rs) / n, 4) if rs else "",
+            "agrees_rules_first": round(sum(1 for r in rs if r.get("rule_decision")
+                                            and r.get("model_answer") == r.get("rule_decision")) / n, 4) if rs else "",
             "unsafe_errors": unsafe, "unsafe_error_rate": round(unsafe / n, 4),
             "extra_human_reviews": extra, "automation_rate": round(sum(1 for r in rs if r["answer"] != "human_review") / n, 4),
             "automation_coverage": round(auto_right / len(automatable), 4) if automatable else "",
@@ -323,6 +325,7 @@ def summarize_checked(rows, prices=None, weights=None, min_accuracy=DEFAULT_MIN_
         s["min_accuracy_used"] = float(min_accuracy)
     summary.sort(key=lambda s: (not s["meets_accuracy_floor"], not _num(s.get("composite")),
                                 -(float(s["composite"]) if _num(s.get("composite")) else 0), s["model_id"]))
+    add_checker_reasons(summary)
     return summary, notes, used
 
 
@@ -343,3 +346,26 @@ def verdict_checked(summary, mock=False):
                 f"{b['unsafe_errors']} unsafe errors, {b['extra_human_reviews']} extra human reviews, "
                 f"automation {float(b['automation_rate']) * 100:.1f}%.")
     return ("MOCK: " + text) if mock else text
+
+
+def checker_fail_reason(s, min_accuracy=DEFAULT_MIN_ACCURACY, max_unsafe=DEFAULT_MAX_UNSAFE):
+    """Why a model fails the checker pick rule: its unsafe errors, the automatic-right share, or both."""
+    if not below_floor(s):
+        return "ok"
+    reasons = []
+    n = int(float(s.get("unsafe_errors") or 0))
+    rate = s.get("unsafe_error_rate")
+    over = (float(rate) > float(max_unsafe) + 1e-9) if rate not in ("", None) else n > 0
+    if n > 0 and over:
+        reasons.append(f"{n} unsafe error" + ("" if n == 1 else "s"))
+    cov = s.get("automation_coverage")
+    if cov not in ("", None) and float(cov) + 1e-9 < float(min_accuracy):
+        reasons.append(f"below {floor_percent(min_accuracy)} automatic-right")
+    return ", ".join(reasons) or "does not meet the checker pick rule"
+
+
+def add_checker_reasons(summary):
+    for s in summary:
+        s["floor_reason"] = checker_fail_reason(s, float(s.get("min_accuracy_used") or DEFAULT_MIN_ACCURACY),
+                                                float(s.get("max_unsafe_used") or DEFAULT_MAX_UNSAFE))
+    return summary

@@ -130,11 +130,21 @@ def rescore(args, prices):
     weights = run.get("weights_requested") or scoring.DEFAULT_WEIGHTS
     if args.weights != "0.6,0.2,0.2":
         weights = parse_weights(args.weights)
-    summary, notes, used = scoring.summarize(rows, judge_rows, prices, run.get("correctness", "accuracy"),
-                                             weights, floor)
+    checked = bool(run.get("with_checker"))
+    if checked:
+        max_unsafe = float(run.get("max_unsafe") or scoring.DEFAULT_MAX_UNSAFE)
+        if args.max_unsafe != scoring.DEFAULT_MAX_UNSAFE:
+            max_unsafe = args.max_unsafe
+        summary, notes, used = scoring.summarize_checked(rows, prices, weights, floor, max_unsafe)
+    else:
+        summary, notes, used = scoring.summarize(rows, judge_rows, prices, run.get("correctness", "accuracy"),
+                                                 weights, floor)
     mock = bool(run.get("mock")) or any(str(r.get("mock")) == "1" for r in rows)
     md = report.summary_markdown(summary, notes, used, rows, mock, run.get("skipped") or {},
-                                 run.get("judge_cost_usd"), run.get("task", ""), run.get("region", ""))
+                                 run.get("judge_cost_usd"), run.get("task", ""), run.get("region", ""),
+                                 checker=checked)
+    if checked:
+        md = md + "\n" + report.checker_markdown(summary, mock)
     report.write_csv(os.path.join(dst, "summary.csv"), summary)
     by_split = scoring.summarize_by_split(rows, prices)
     if by_split:
@@ -359,10 +369,6 @@ def _main(argv=None):
             "prices_source": price_file.get("source", ""), "seconds": round(time.time() - t0, 1)}
     md = report.write_all(out_dir, rows, answers, summary, notes, used, judge_rows, judge_cost,
                           skipped, args.mock, meta, prices)
-    if args.with_checker:
-        md = md + "\n" + report.checker_markdown(summary, args.mock)
-        with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
-            fh.write(md)
     print("\n" + md)
     print(f"Results written to {out_dir}/ (summary.md, summary.csv, rows.csv"
           + (", judge.csv" if judge_rows else "") + ", answers.json, run.json)")

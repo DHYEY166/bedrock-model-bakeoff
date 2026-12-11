@@ -196,7 +196,7 @@ def checker_comparison(r):
     """One row per model for the model alone vs with checker table. Empty for a normal run."""
     if not (r.run or {}).get("with_checker"):
         return []
-    keys = ("alone_accuracy", "accuracy", "unsafe_errors", "extra_human_reviews", "automation_rate",
+    keys = ("alone_accuracy", "agrees_rules_first", "accuracy", "unsafe_errors", "extra_human_reviews", "automation_rate",
             "checker_retries", "cost_increase_pct", "latency_increase_pct", "meets_accuracy_floor")
     return [dict({"model_id": s["model_id"], "name": R.display_name(s["model_id"])},
                  **{k: s.get(k) for k in keys}) for s in r.summary]

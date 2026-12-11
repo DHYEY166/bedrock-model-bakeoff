@@ -118,9 +118,10 @@ def floor_label(floor):
 
 def leaderboard_notes(board, floor):
     """Text for the floor column: blank when a model passes, the marker when it does not."""
-    if floor <= 0:
+    if floor <= 0 and not any(b.get("below_floor") for b in board):
         return ["" for _ in board]
-    return [f"below {floor_label(floor)} floor" if b.get("below_floor") else "" for b in board]
+    return [(b.get("floor_note") or f"below {floor_label(floor)} floor") if b.get("below_floor") else ""
+            for b in board]
 
 
 def gray_below_floor(frame):
@@ -211,6 +212,7 @@ def render_results(r):
     k = R.kpis(r)
     run = r.run
     floor = r.min_accuracy
+    checked = bool(r.run.get("with_checker"))
     scored_any = any(b["composite"] is not None for b in board)
     chips = []
     if run.get("region"):
@@ -259,7 +261,10 @@ def render_results(r):
         st.success(R.verdict_text(r))
 
     # ---------------------------------------------------------- leaderboard
-    if floor > 0:
+    if checked:
+        lb_sub = ("Models that pass the checker pick rule come first, ranked by the composite score. The "
+                  "recommended model is tinted. The Pick rule column gives the reason when a model does not pass.")
+    elif floor > 0:
         lb_sub = (f"Models with at least {floor_label(floor)} exact match accuracy come first, ranked by the "
                   f"composite score. The recommended model is tinted. Models below the {floor_label(floor)} "
                   "accuracy floor are listed after them, grayed out, and cannot be picked to ship.")
@@ -267,10 +272,14 @@ def render_results(r):
         lb_sub = "Ranked by the composite score. The recommended model is tinted."
     st.markdown(ui.section("Leaderboard", lb_sub), unsafe_allow_html=True)
     frame = leaderboard_frame(board, r.splits)
-    if not frame.empty and floor > 0:
+    if not frame.empty and (floor > 0 or checked):
         frame["Floor"] = leaderboard_notes(board, floor)
         under = [b["name"] for b in board if b.get("below_floor")]
-        if under:
+        if under and checked:
+            st.markdown('<p class="small-note">Not picked by the checker pick rule: '
+                        + escape("; ".join(f"{b['name']} ({b['floor_note']})" for b in board if b.get("below_floor")))
+                        + '.</p>', unsafe_allow_html=True)
+        elif under:
             st.markdown('<p class="small-note">Below the ' + floor_label(floor) + ' accuracy floor: '
                         + escape(", ".join(under)) + ' (marked "below ' + floor_label(floor) + ' floor").</p>',
                         unsafe_allow_html=True)
@@ -280,7 +289,8 @@ def render_results(r):
         except ImportError:
             styler = None
         cfg = leaderboard_config(r.splits)
-        cfg["Floor"] = st.column_config.TextColumn("Floor", help="Models under the accuracy floor cannot be picked")
+        cfg["Floor"] = st.column_config.TextColumn("Pick rule" if checked else "Floor",
+                                                   help="Why a model cannot be picked")
         show_frame(frame, styler, cfg, height=min(460, 38 + 35 * len(frame)))
     else:
         st.info("No models to show.")
@@ -299,6 +309,8 @@ def render_results(r):
                                 "Unsafe errors": c["unsafe_errors"], "Extra human reviews": c["extra_human_reviews"],
                                 "Automation (%)": None if c["automation_rate"] is None else c["automation_rate"] * 100,
                                 "Checker retries": c["checker_retries"],
+                                "Agrees with rules first try (%)": None if c.get("agrees_rules_first") is None
+                                else c["agrees_rules_first"] * 100,
                                 "Cost increase (%)": c["cost_increase_pct"],
                                 "p50 increase (%)": c["latency_increase_pct"],
                                 "Passes": "yes" if c["meets_accuracy_floor"] else "no"} for c in comp])
