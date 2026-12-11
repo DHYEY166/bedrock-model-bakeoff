@@ -1,0 +1,15 @@
+split,model_id,cases,labeled_cases,accuracy,json_valid_first_rate,invalid_answers,true_cost_usd,latency_p50_ms
+original,qwen.qwen3-32b-v1:0,40,40,0.8,1.0,0,0.006439,525
+original,openai.gpt-oss-120b-1:0,40,40,0.975,1.0,0,0.015888,2115
+original,openai.gpt-oss-20b-1:0,40,40,0.925,1.0,0,0.010668,3308
+original,us.amazon.ergo-1.0,40,40,0.975,1.0,0,0.102973,1757
+original,mistral.mistral-large-3-675b-instruct,40,40,0.75,1.0,0,0.0207,633
+original,us.amazon.nova-2-lite-v1:0,40,40,0.65,1.0,0,0.01771,763
+original,deepseek.v3.2,40,40,0.675,1.0,0,0.025502,1308
+holdout,qwen.qwen3-32b-v1:0,34,34,0.5882,1.0,0,0.005467,626
+holdout,openai.gpt-oss-120b-1:0,34,34,0.9412,1.0,0,0.013494,2216
+holdout,openai.gpt-oss-20b-1:0,34,34,0.8529,1.0,0,0.009067,3409
+holdout,us.amazon.ergo-1.0,34,34,0.9118,1.0,0,0.087516,1858
+holdout,mistral.mistral-large-3-675b-instruct,34,34,0.5588,1.0,0,0.017569,734
+holdout,us.amazon.nova-2-lite-v1:0,34,34,0.5882,1.0,0,0.01499,864
+holdout,deepseek.v3.2,34,34,0.5294,1.0,0,0.021671,1409
