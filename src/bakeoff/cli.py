@@ -9,8 +9,12 @@ Examples:
   bakeoff --models us.amazon.ergo-1.0,us.amazon.nova-2-lite-v1:0 --judge
   bakeoff --data my_cases.csv --policy my_policy.md --label-column expected --models ...
   bakeoff --score-only --out-dir results
+  bakeoff --rescore results/full-run
+  bakeoff --rescore results/full-run --min-accuracy 0.95
 """
 import argparse
+import json
+import shutil
 import os
 import sys
 import time
@@ -70,7 +74,77 @@ def parse_args(argv=None):
                    help="correctness term in the composite score")
     s.add_argument("--weights", default="0.6,0.2,0.2", help="correctness,cost,latency (default 0.6,0.2,0.2)")
     s.add_argument("--score-only", action="store_true", help="rebuild the summary from saved results")
-    return ap.parse_args(argv)
+    s.add_argument("--min-accuracy", type=float, default=None, metavar="X",
+                   help="accuracy floor for the ship pick, 0 to 1 (default 0.90). A model below it is listed "
+                        "but never picked. Use 0 to turn the floor off")
+    s.add_argument("--rescore", metavar="RESULTS_DIR",
+                   help="rebuild summary.md, summary.csv and by_split.csv from a saved run, with no model calls. "
+                        "Writes in place, or to --out-dir when it is given")
+    ap.set_defaults(out_dir=None)
+    args = ap.parse_args(argv)
+    if args.min_accuracy is not None and not 0 <= args.min_accuracy <= 1:
+        ap.error("--min-accuracy must be between 0 and 1, for example 0.90")
+    return args
+
+
+def floor_for(args, run):
+    """--min-accuracy, else the floor saved in run.json, else the default 0.90."""
+    if args.min_accuracy is not None:
+        return args.min_accuracy
+    saved = (run or {}).get("min_accuracy")
+    try:
+        return float(saved) if saved is not None else scoring.DEFAULT_MIN_ACCURACY
+    except (TypeError, ValueError):
+        return scoring.DEFAULT_MIN_ACCURACY
+
+
+def read_run(folder):
+    path = os.path.join(folder, "run.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def rescore(args, prices):
+    """Rebuild the summary of a saved run from rows.csv, judge.csv and run.json. No model calls."""
+    src = args.rescore
+    if not os.path.exists(os.path.join(src, "rows.csv")):
+        raise SystemExit(f"Cannot rescore {src}: no rows.csv there. Point --rescore at a results folder.")
+    dst = args.out_dir or src
+    if os.path.abspath(dst) != os.path.abspath(src):
+        os.makedirs(dst, exist_ok=True)
+        for name in ("rows.csv", "judge.csv", "run.json", "answers.json"):
+            if os.path.exists(os.path.join(src, name)):
+                shutil.copy2(os.path.join(src, name), os.path.join(dst, name))
+    rows = report.read_csv(os.path.join(src, "rows.csv"))
+    jpath = os.path.join(src, "judge.csv")
+    judge_rows = report.read_csv(jpath) if os.path.exists(jpath) else []
+    run = read_run(src)
+    floor = floor_for(args, run)
+    weights = run.get("weights_requested") or scoring.DEFAULT_WEIGHTS
+    if args.weights != "0.6,0.2,0.2":
+        weights = parse_weights(args.weights)
+    summary, notes, used = scoring.summarize(rows, judge_rows, prices, run.get("correctness", "accuracy"),
+                                             weights, floor)
+    mock = bool(run.get("mock")) or any(str(r.get("mock")) == "1" for r in rows)
+    md = report.summary_markdown(summary, notes, used, rows, mock, run.get("skipped") or {},
+                                 run.get("judge_cost_usd"), run.get("task", ""), run.get("region", ""))
+    report.write_csv(os.path.join(dst, "summary.csv"), summary)
+    by_split = scoring.summarize_by_split(rows, prices)
+    if by_split:
+        report.write_csv(os.path.join(dst, "by_split.csv"), by_split)
+    with open(os.path.join(dst, "summary.md"), "w", encoding="utf-8") as fh:
+        fh.write(md)
+    if run or os.path.exists(os.path.join(dst, "run.json")):
+        run["min_accuracy"] = floor
+        run["weights_used"] = used
+        with open(os.path.join(dst, "run.json"), "w", encoding="utf-8") as fh:
+            json.dump(run, fh, indent=2)
+    print(md)
+    print(f"Rescored {src} with an accuracy floor of {scoring.floor_percent(floor)}. Written to {dst}/. "
+          "No model was called.")
+    return 0
 
 
 def parse_weights(text):
@@ -138,18 +212,26 @@ def _main(argv=None):
               "is left out of the composite score.")
         return 0
 
-    out_dir = args.out_dir
+    out_dir = args.out_dir or "results"
+    if args.rescore:
+        return rescore(args, prices)
     if args.score_only:
         rows = report.read_csv(os.path.join(out_dir, "rows.csv"))
         jpath = os.path.join(out_dir, "judge.csv")
         judge_rows = report.read_csv(jpath) if os.path.exists(jpath) else []
-        summary, notes, used = scoring.summarize(rows, judge_rows, prices, args.correctness, weights)
+        floor = floor_for(args, read_run(out_dir))
+        summary, notes, used = scoring.summarize(rows, judge_rows, prices, args.correctness, weights, floor)
         mock = any(str(r.get("mock")) == "1" for r in rows)
         md = report.summary_markdown(summary, notes, used, rows, mock)
         report.write_csv(os.path.join(out_dir, "summary.csv"), summary)
         report.write_csv(os.path.join(out_dir, "by_split.csv"), scoring.summarize_by_split(rows, prices))
         with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
             fh.write(md)
+        run = read_run(out_dir)
+        if run:
+            run["min_accuracy"] = floor
+            with open(os.path.join(out_dir, "run.json"), "w", encoding="utf-8") as fh:
+                json.dump(run, fh, indent=2)
         print(md)
         return 0
 
@@ -253,12 +335,14 @@ def _main(argv=None):
         judge_rows, judge_cost = judge.run_judge(client, task, cases, models, answers, prices,
                                                  args.judge_model, seed=args.seed)
 
-    summary, notes, used = scoring.summarize(rows, judge_rows, prices, args.correctness, weights)
+    floor = args.min_accuracy if args.min_accuracy is not None else scoring.DEFAULT_MIN_ACCURACY
+    summary, notes, used = scoring.summarize(rows, judge_rows, prices, args.correctness, weights, floor)
     split_counts = {s: sum(1 for c in cases if task.split_of(c) == s) for s in task.splits()}
     meta = {"task": task.name, "region": args.region, "models": models, "cases": len(cases),
             "splits": split_counts, "dataset": args.dataset,
             "max_tokens": args.max_tokens, "judge_model": args.judge_model if args.judge else None,
             "correctness": args.correctness, "weights_requested": weights, "weights_used": used,
+            "min_accuracy": floor,
             "prices_source": price_file.get("source", ""), "seconds": round(time.time() - t0, 1)}
     md = report.write_all(out_dir, rows, answers, summary, notes, used, judge_rows, judge_cost,
                           skipped, args.mock, meta, prices)

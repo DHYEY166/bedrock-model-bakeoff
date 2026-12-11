@@ -60,7 +60,7 @@ Rules:
 1. Header: title, one line about the task, small chips for Region, number of models and cases, and a warn chip for mock data.
 2. Four KPI cards: recommended model, accuracy, cost per 1,000 cases, median latency.
 3. Recommendation line (one sentence, from the scoring code).
-4. Leaderboard table with the winner row tinted with `accent_soft`.
+4. Leaderboard table with the winner row tinted with `accent_soft`. Models below the accuracy floor are listed after the models that pass it, shown in `ink_faint` gray with a "below 90% floor" marker, and are never the winner.
 5. Charts: accuracy against cost with latency as bubble size, and latency bars (p50 over p95).
 6. Original against holdout accuracy per model.
 7. Case explorer: a matrix of every case and each model's answer (green correct, red wrong), then a drill down for one case with the expected answer.

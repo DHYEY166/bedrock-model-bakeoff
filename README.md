@@ -19,6 +19,7 @@ A leaderboard tests someone else's task. A single good answer in a playground is
 - **True cost.** Tokens from the Converse `usage` field times the list price. If a reply is not valid JSON, the model gets one repair retry, and that retry counts toward its cost and latency.
 - **Latency p50 and p95** per model.
 - **Composite score and verdict.** 0.6 correctness + 0.2 cost + 0.2 latency by default. The weights are yours to change.
+- **Accuracy floor.** A model must reach 90% exact match accuracy to be picked to ship. A cheap and fast model with low accuracy can win the composite score, but it is listed below the models that pass the floor and marked "below 90% floor". Change the floor with `--min-accuracy`, or use `--min-accuracy 0` to turn it off. If no model passes, the summary says so and names the most accurate model. Nothing is picked.
 - **Any task.** Bring any CSV with an input and a label column, plus a policy or prompt file.
 - **Original and holdout results.** The summary and the app show accuracy for each split, so you can see whether a model only learned the original cases.
 - **Cost estimate before you spend.** `--estimate` prints a low, expected and high cost with no AWS call. `--max-cost` stops a live run if the expected cost is above your limit.
@@ -84,6 +85,10 @@ bakeoff --models us.amazon.ergo-1.0,us.amazon.nova-2-lite-v1:0,openai.gpt-oss-12
 
 # 4. Change weights or add a price later without calling any model again
 bakeoff --score-only --weights 0.8,0.1,0.1
+
+# 5. Score a saved run again with the accuracy floor, with no model calls
+bakeoff --rescore results/full-run
+bakeoff --rescore results/full-run --min-accuracy 0.95
 ```
 
 With no `--models` or `--pick`, it runs the default lineup in `prices.json`: Amazon Ergo, Nova 2 Lite, gpt-oss-120b, Llama 4 Maverick and Mistral Large 3.
@@ -121,6 +126,8 @@ Main options:
 | `--prices` | your own price file |
 | `--out-dir` | where results go (default `results/`) |
 | `--score-only` | rebuild the summary from saved results |
+| `--min-accuracy X` | accuracy floor for the ship pick, 0 to 1 (default 0.90, 0 turns it off) |
+| `--rescore DIR` | rebuild `summary.md`, `summary.csv` and `by_split.csv` of a saved run with no model calls. Writes in place, or to `--out-dir` if given. Uses `--min-accuracy` if given, else the floor saved in `run.json`, else 0.90 |
 
 ### Streamlit UI
 
@@ -194,7 +201,7 @@ Results go to `results/` (or `--out-dir`):
 | `rows.csv` | one row per model per case: answer, label, tokens, cost, latency, retry, error |
 | `judge.csv` | blind judge scores (with `--judge`) |
 | `answers.json` | the raw replies |
-| `run.json` | settings for the run, splits, skipped models, judge cost |
+| `run.json` | settings for the run, splits, skipped models, judge cost, accuracy floor |
 | `by_split.csv` | accuracy of each model on each split |
 
 ## Sample output (MOCK)

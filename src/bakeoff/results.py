@@ -47,6 +47,7 @@ class Results:
     splits: list
     case_count: int
     files: dict = field(default_factory=dict)
+    min_accuracy: float = scoring.DEFAULT_MIN_ACCURACY
 
 
 # ---------------------------------------------------------------- loading
@@ -99,12 +100,20 @@ def load_results(path, source=None):
                                               run.get("correctness", "accuracy"), weights)
         summary = _normalize(summary)
     mock = bool(run.get("mock")) or any(str(r.get("mock")) == "1" for r in rows)
+    # The floor comes from run.json. An older run has none, so the default floor is used.
+    # The saved summary may predate the floor, so it is marked and ordered again here.
+    try:
+        min_accuracy = float(run.get("min_accuracy", scoring.DEFAULT_MIN_ACCURACY))
+    except (TypeError, ValueError):
+        min_accuracy = scoring.DEFAULT_MIN_ACCURACY
+    scoring.apply_accuracy_floor(summary, min_accuracy)
     return Results(
         source=source or p.name, path=str(p), summary=summary, rows=rows, judge_rows=judge_rows, run=run,
         answers=answers, notes=notes, skipped=dict(run.get("skipped") or {}), mock=mock,
         splits=scoring.splits_in(rows), case_count=len({r["case_id"] for r in rows}),
         files={n: str(p / n) for n in ("summary.md", "summary.csv", "rows.csv", "by_split.csv", "judge.csv")
-               if (p / n).exists()})
+               if (p / n).exists()},
+        min_accuracy=min_accuracy)
 
 
 def find_result_dirs(root="."):
@@ -146,12 +155,16 @@ def leaderboard(r):
     """Ranked rows for the leaderboard table."""
     out = []
     rank = 0
+    floor = r.min_accuracy
     for s in r.summary:
         scored = s.get("composite") is not None
+        under = not scoring.meets_floor(s.get("accuracy"), floor)
         if scored:
             rank += 1
         row = {
-            "rank": rank if scored else None, "is_winner": scored and rank == 1, "model_id": s["model_id"],
+            "rank": rank if scored else None,
+            "is_winner": scored and not under and rank == 1, "model_id": s["model_id"],
+            "below_floor": under, "floor_note": f"below {scoring.floor_percent(floor)} floor" if under else "",
             "name": display_name(s["model_id"]), "provider": provider_of(s["model_id"]),
             "composite": s.get("composite"), "accuracy": s.get("accuracy"), "judge": s.get("judge_avg_0_10"),
             "json_valid": s.get("json_valid_first_rate"), "cost_total": s.get("true_cost_usd"),
@@ -171,9 +184,10 @@ def leaderboard(r):
 def kpis(r):
     """The numbers for the top cards, or None when no model has a score."""
     board = [b for b in leaderboard(r) if b["rank"]]
-    if not board:
+    passing = [b for b in board if not b["below_floor"]]
+    if not passing:
         return None
-    win = board[0]
+    win = passing[0]
     with_cost = [b for b in board if b["cost_total"] is not None]
     with_acc = [b for b in board if b["accuracy"] is not None]
     with_lat = [b for b in board if b["p50"] is not None]
@@ -192,6 +206,7 @@ def kpis(r):
         "best_accuracy": pick(max(with_acc, key=lambda b: b["accuracy"])) if with_acc else None,
         "fastest": pick(min(with_lat, key=lambda b: b["p50"])) if with_lat else None,
         "winner_splits": {n: win.get(f"accuracy_{n}") for n in r.splits},
+        "min_accuracy": r.min_accuracy,
     }
 
 
@@ -204,7 +219,8 @@ def verdict_text(r):
             if s.get(k) is None:
                 s[k] = NO_PRICE if k in ("true_cost_usd", "cost_per_1k_cases_usd") else ""
         rows.append(s)
-    return scoring.verdict(rows, r.mock)
+    scoring.apply_accuracy_floor(rows, r.min_accuracy)
+    return scoring.verdict(rows, r.mock, r.min_accuracy)
 
 
 def per_split(r):

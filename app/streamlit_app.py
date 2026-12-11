@@ -45,8 +45,12 @@ def load_results_cached(path, stamp):
 
 
 def stamp_of(path):
-    f = Path(path) / "rows.csv"
-    return f.stat().st_mtime if f.exists() else 0.0
+    # rows.csv changes on a new run. run.json changes on a rescore (for example a new accuracy floor).
+    stamps = []
+    for name in ("rows.csv", "run.json", "summary.csv"):
+        f = Path(path) / name
+        stamps.append(f.stat().st_mtime if f.exists() else 0.0)
+    return (str(Path(path).resolve()), tuple(stamps))
 
 
 def source_options():
@@ -107,6 +111,29 @@ def highlight_winner(frame):
     return css
 
 
+def floor_label(floor):
+    return scoring.floor_percent(floor)
+
+
+def leaderboard_notes(board, floor):
+    """Text for the floor column: blank when a model passes, the marker when it does not."""
+    if floor <= 0:
+        return ["" for _ in board]
+    return [f"below {floor_label(floor)} floor" if b.get("below_floor") else "" for b in board]
+
+
+def gray_below_floor(frame):
+    css = pd.DataFrame("", index=frame.index, columns=frame.columns)
+    if "Floor" in frame.columns:
+        css.loc[frame["Floor"] != "", :] = f"color: {P['ink_faint']}"
+    if "Rank" in frame.columns:
+        winner = (frame["Rank"] == 1)
+        if "Floor" in frame.columns:
+            winner &= frame["Floor"] == ""
+        css.loc[winner, :] = f"background-color: {P['accent_soft']}"
+    return css
+
+
 def color_matrix(frame, models):
     css = pd.DataFrame("", index=frame.index, columns=frame.columns)
     for m in models:
@@ -129,6 +156,8 @@ def render_results(r):
     board = R.leaderboard(r)
     k = R.kpis(r)
     run = r.run
+    floor = r.min_accuracy
+    scored_any = any(b["composite"] is not None for b in board)
     chips = []
     if run.get("region"):
         chips.append(run["region"])
@@ -144,7 +173,9 @@ def render_results(r):
     if r.mock:
         st.warning(MOCK_BANNER)
 
-    if not k:
+    if not k and scored_any:
+        st.warning(R.verdict_text(r))
+    elif not k:
         st.info("No model in this run has a score yet. See the run notes below.")
     else:
         win = k["winner"]
@@ -174,15 +205,29 @@ def render_results(r):
         st.success(R.verdict_text(r))
 
     # ---------------------------------------------------------- leaderboard
-    st.markdown(ui.section("Leaderboard", "Ranked by the composite score. The recommended model is tinted."),
-                unsafe_allow_html=True)
+    if floor > 0:
+        lb_sub = (f"Models with at least {floor_label(floor)} exact match accuracy come first, ranked by the "
+                  f"composite score. The recommended model is tinted. Models below the {floor_label(floor)} "
+                  "accuracy floor are listed after them, grayed out, and cannot be picked to ship.")
+    else:
+        lb_sub = "Ranked by the composite score. The recommended model is tinted."
+    st.markdown(ui.section("Leaderboard", lb_sub), unsafe_allow_html=True)
     frame = leaderboard_frame(board, r.splits)
+    if not frame.empty and floor > 0:
+        frame["Floor"] = leaderboard_notes(board, floor)
+        under = [b["name"] for b in board if b.get("below_floor")]
+        if under:
+            st.markdown('<p class="small-note">Below the ' + floor_label(floor) + ' accuracy floor: '
+                        + escape(", ".join(under)) + ' (marked "below ' + floor_label(floor) + ' floor").</p>',
+                        unsafe_allow_html=True)
     if not frame.empty:
         try:
-            styler = frame.style.apply(highlight_winner, axis=None)
+            styler = frame.style.apply(gray_below_floor, axis=None)
         except ImportError:
             styler = None
-        show_frame(frame, styler, leaderboard_config(r.splits), height=min(460, 38 + 35 * len(frame)))
+        cfg = leaderboard_config(r.splits)
+        cfg["Floor"] = st.column_config.TextColumn("Floor", help="Models under the accuracy floor cannot be picked")
+        show_frame(frame, styler, cfg, height=min(460, 38 + 35 * len(frame)))
     else:
         st.info("No models to show.")
 
@@ -548,7 +593,7 @@ with tab_run:
                 "splits": {s: sum(1 for c in cases if task.split_of(c) == s) for s in task.splits()},
                 "max_tokens": int(max_tokens), "judge_model": judge_model if use_judge else None,
                 "correctness": correctness, "weights_requested": weights, "weights_used": used,
-                "prices_source": price_file.get("source", "")}
+                "prices_source": price_file.get("source", ""), "min_accuracy": scoring.DEFAULT_MIN_ACCURACY}
         out_dir = (tempfile.mkdtemp(prefix="bakeoff-") if mock
                    else os.path.join(R.results_base_dir(), time.strftime("ui-%Y%m%d-%H%M%S")))
         report.write_all(out_dir, rows, answers, summary, notes, used, judge_rows, judge_cost, skipped, mock, meta,

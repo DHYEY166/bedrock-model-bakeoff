@@ -4,13 +4,15 @@ import json
 import os
 
 from bakeoff.mock import MOCK_BANNER
-from bakeoff.scoring import confusions, splits_in, summarize_by_split, verdict
+from bakeoff.scoring import (DEFAULT_MIN_ACCURACY, below_floor, confusions, floor_of, floor_percent, splits_in,
+                             summarize_by_split, verdict)
 
 SUMMARY_COLS = [
     ("model_id", "model"), ("accuracy", "exact match"), ("judge_avg_0_10", "judge 0-10"),
     ("json_valid_first_rate", "JSON valid first try"), ("repair_retries", "retries"),
     ("true_cost_usd", "true cost USD"), ("cost_per_1k_cases_usd", "USD per 1k cases"),
     ("latency_p50_ms", "p50 ms"), ("latency_p95_ms", "p95 ms"), ("composite", "composite"),
+    ("meets_accuracy_floor", "accuracy floor"),
 ]
 
 
@@ -29,7 +31,11 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def _fmt(key, v):
+def _fmt(key, v, floor=DEFAULT_MIN_ACCURACY):
+    if key == "meets_accuracy_floor":
+        if floor <= 0:
+            return "no floor"
+        return f"below {floor_percent(floor)} floor" if below_floor({"meets_accuracy_floor": v}) else "ok"
     if key == "accuracy" and v not in ("", None):
         return f"{float(v) * 100:.1f}%"
     if key == "json_valid_first_rate" and v not in ("", None):
@@ -46,6 +52,9 @@ def split_markdown(summary, rows):
                         for n in names]
     if len(names) == 2:
         head.append("change")
+    floor = floor_of(summary)
+    if floor > 0:
+        head.append("accuracy floor")
     lines = ["", "### Results by split", "", "Exact match accuracy on each split. The holdout cases were not used "
              "to write the policy, so a big drop there means the model leans on the original cases.", "",
              "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
@@ -55,6 +64,8 @@ def split_markdown(summary, rows):
         if len(names) == 2:
             both = all(a not in ("", None) for a in accs)
             cells.append(f"{(float(accs[1]) - float(accs[0])) * 100:+.1f} pts" if both else "n/a")
+        if floor > 0:
+            cells.append(_fmt("meets_accuracy_floor", s.get("meets_accuracy_floor"), floor))
         lines.append("| " + " | ".join(cells) + " |")
     return lines
 
@@ -69,11 +80,17 @@ def summary_markdown(summary, notes, weights, rows, mock=False, skipped=None, ju
     if summary:
         lines.append(f"Region: {region or 'n/a'}. Cases per model: {summary[0]['cases']}.")
         lines.append("")
-    lines.append("| " + " | ".join(h for _, h in SUMMARY_COLS) + " |")
-    lines.append("|" + "---|" * len(SUMMARY_COLS))
+    floor = floor_of(summary)
+    cols = [c for c in SUMMARY_COLS if c[0] != "meets_accuracy_floor" or floor > 0]
+    lines.append("| " + " | ".join(h for _, h in cols) + " |")
+    lines.append("|" + "---|" * len(cols))
     for s in summary:
-        lines.append("| " + " | ".join(_fmt(k, s.get(k, "")) for k, _ in SUMMARY_COLS) + " |")
+        lines.append("| " + " | ".join(_fmt(k, s.get(k, ""), floor) for k, _ in cols) + " |")
     lines.append("")
+    if floor > 0 and summary:
+        lines.append(f"Accuracy floor: {floor_percent(floor)}. A model below the floor is listed after the models "
+                     "that pass it and cannot be picked to ship. The floor uses exact match accuracy.")
+        lines.append("")
     w = ", ".join(f"{v:.2f} {k}" for k, v in weights.items() if v)
     lines.append(f"Composite weights used: {w or 'none'}. Correctness source: "
                  f"{summary[0]['correctness_source'] if summary else 'n/a'}.")
