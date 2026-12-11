@@ -46,8 +46,9 @@ def disagreeing_case(full):
 
 
 def test_default_retry_mode_is_answer():
-    assert parse_args([]).retry_mode == "answer"
-    assert runner.RunConfig().retry_mode == "answer"
+    # Updated: facts is now the default retry mode.
+    assert parse_args([]).retry_mode == "facts"
+    assert runner.RunConfig().retry_mode == "facts"
 
 
 def test_facts_mode_retry_text_hides_the_rules_decision():
@@ -88,11 +89,12 @@ def test_cli_records_and_shows_the_retry_mode(tmp_path):
 
 
 def test_cli_default_retry_mode_is_answer(tmp_path):
+    # Updated: facts is now the default retry mode.
     out = tmp_path / "ans"
     main(["--mock", "--with-checker", "--models", "us.amazon.ergo-1.0", "--per-split", "3", "--out-dir", str(out)])
-    assert json.loads((out / "run.json").read_text())["retry_mode"] == "answer"
+    assert json.loads((out / "run.json").read_text())["retry_mode"] == "facts"
     md = (out / "summary.md").read_text()
-    assert "Retry mode: answer" in md and "not told the answer" not in md
+    assert "Retry mode: facts" in md and "not told the answer" in md
 
 
 def test_rescore_keeps_the_retry_mode(tmp_path):
@@ -122,4 +124,4 @@ def test_app_shows_the_retry_mode_and_offers_the_choice(tmp_path, monkeypatch):
     shown = "\n".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
     assert "Retry mode: facts" in shown
     at.toggle(key="with_checker").set_value(True).run()
-    assert at.radio(key="retry_mode").options == ["answer", "facts"]
+    assert at.radio(key="retry_mode").options == ["facts", "answer"]  # facts first, it is the default
