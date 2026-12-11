@@ -1,5 +1,6 @@
 import csv
 import json
+import re
 
 import pytest
 
@@ -96,7 +97,7 @@ def test_policy_has_all_rules_in_the_stated_order(full):
     for i in range(1, 10):
         assert f"- P{i} " in p
     order_text = p.split("## Rule order")[1]
-    found = [r for r in __import__("re").findall(r"P\d", order_text.split("Edge cases")[0])]
+    found = re.findall(r"^\d\. (P\d)", order_text, re.M)
     assert found == RULE_ORDER
     assert "Lookup tools" not in p and "get_transaction" not in p
 
