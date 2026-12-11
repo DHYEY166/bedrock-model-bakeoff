@@ -16,7 +16,12 @@ from bakeoff.paths import DATA_DIR
 TOOLS_HEADING = "## Lookup tools"
 # (path inside the triage repo, file name in the bundled folder)
 FILES = [("data/policy.md", "policy.md"), ("data/disputes.csv", "disputes.csv"),
-         ("data/holdout/disputes_holdout.csv", "disputes_holdout.csv")]
+         ("data/holdout/disputes_holdout.csv", "disputes_holdout.csv"),
+         ("data/policy_rules.yaml", "policy_rules.yaml")]
+
+
+# Files a triage folder may not have. The rules file is used only by --with-checker.
+OPTIONAL = {"policy_rules.yaml"}
 
 
 def policy_for_bakeoff(text):
@@ -45,6 +50,9 @@ def main(argv=None):
     differ = []
     for rel, name in FILES:
         if not (triage / rel).exists():
+            if name in OPTIONAL:
+                print(f"skipped: {name} (not in this triage folder)")
+                continue
             print(f"error: {triage / rel} not found")
             return 2
         want = wanted(triage, rel, name)

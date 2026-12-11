@@ -133,3 +133,37 @@ def write_all(out_dir, rows, answers, summary, notes, weights, judge_rows=None, 
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as f:
         f.write(md)
     return md
+
+
+def _p(v):
+    return "" if v in ("", None) else f"{float(v) * 100:.1f}%"
+
+
+def _inc(v):
+    return "" if v in ("", None) else f"{float(v):+.1f}%"
+
+
+def checker_markdown(summary, mock=False):
+    """The model alone vs with checker section of summary.md for a --with-checker run."""
+    from bakeoff import scoring
+    lines = ["## Model alone vs with checker", "",
+             "Model alone is the decision the model gave in its first reply. With checker is the final decision "
+             "after the policy rules and at most one retry. An unsafe error is a wrong final decision that is not "
+             "human_review. An extra human review is a case sent to a person when the label is not human_review.", "",
+             "| model | alone accuracy | with checker accuracy | Unsafe errors | extra human reviews | automation | "
+             "checker retries | cost increase | p50 latency increase | passes |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for s in summary:
+        lines.append(f"| {s['model_id']} | {_p(s.get('alone_accuracy'))} | {_p(s.get('accuracy'))} | "
+                     f"{s.get('unsafe_errors', '')} | {s.get('extra_human_reviews', '')} | "
+                     f"{_p(s.get('automation_rate'))} | {s.get('checker_retries', '')} | "
+                     f"{_inc(s.get('cost_increase_pct'))} | {_inc(s.get('latency_increase_pct'))} | "
+                     f"{'yes' if s.get('meets_accuracy_floor') else 'no'} |")
+    if summary:
+        lines += ["", f"Pick rule: unsafe error rate at most {scoring.floor_percent(summary[0].get('max_unsafe_used', 0.01))}"
+                  f" and at least {scoring.floor_percent(summary[0].get('min_accuracy_used', 0.9))} of the cases a "
+                  "person does not need (label not human_review) decided automatically and right. "
+                  "Cost increase compares with the decision call alone in this run, which already includes the "
+                  "facts in its reply.", ""]
+    lines += ["**" + scoring.verdict_checked(summary, mock) + "**", ""]
+    return "\n".join(lines)

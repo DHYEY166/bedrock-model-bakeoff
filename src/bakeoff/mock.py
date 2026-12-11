@@ -118,6 +118,14 @@ class MockRuntime:
             answer = truth if truth and rng.random() >= wrong else rng.choice(choices)
             reply = {self.answer_field: answer, "confidence": round(rng.uniform(0.5, 0.95), 2),
                      "reason": "Mock answer for testing only."}
+            last = messages[-1]["content"][0]["text"]
+            if "signed_delivery_proof" in user_text:
+                reply["facts"] = {"same_order_duplicate": {"value": "no", "quote": None, "source": None},
+                                  "signed_delivery_proof": {"value": "no", "quote": None, "source": None}}
+            if last.startswith("POLICY CHECK"):
+                m = re.search(r"^Rules decision: (\S+)", last, re.M)
+                if m and rng.random() < 0.7:
+                    reply[self.answer_field] = m.group(1)
             text = json.dumps(reply)
             if len(messages) == 1 and rng.random() < broken:
                 text = "Here is my answer: " + text[: len(text) // 2]

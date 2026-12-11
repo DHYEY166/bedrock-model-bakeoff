@@ -18,6 +18,10 @@ class Assumptions:
     retry_rate: tuple = (0.0, 0.05, 0.15)          # share of calls that need one repair retry
     judge_answer_tokens: tuple = (100, 200, 750)   # tokens of each anonymous answer shown to the judge
     judge_output_tokens_per_answer: tuple = (30, 60, 120)
+    # --with-checker: the facts with quotes add reply tokens, and some answers get one checker retry.
+    checker_extra_output_tokens: tuple = (60, 120, 250)
+    checker_retry_rate: tuple = (0.05, 0.20, 0.50)    # share of cases where the model and the rules disagree
+    checker_retry_prompt_tokens: int = 300            # the retry message with the rule result and facts
 
 
 SCENARIOS = ("low", "expected", "high")
@@ -31,21 +35,31 @@ def _cost(prices, model_id, in_tok, out_tok):
 
 
 def estimate_run(task, models, prices, limit=None, per_split=None, judge=False,
-                 judge_model=judge_mod.DEFAULT_JUDGE, assumptions=None):
+                 judge_model=judge_mod.DEFAULT_JUDGE, assumptions=None, with_checker=False):
     """Returns a dict with per model costs, the judge cost, the total and the unpriced models."""
     a = assumptions or Assumptions()
     cases = select_cases(task, limit, per_split)
     n = len(cases)
-    texts = [len(task.system) + len(build_prompt(task, c)) for c in cases]
+    if with_checker:
+        from bakeoff.policy_check import build_checked_prompt
+        texts = [len(task.system) + len(build_checked_prompt(task, c)) for c in cases]
+    else:
+        texts = [len(task.system) + len(build_prompt(task, c)) for c in cases]
     in_per_call = (sum(texts) / n) / a.chars_per_token if n else 0.0
 
-    out = {"models": [], "judge": None, "unpriced": [], "cases": n, "assumptions": a}
+    out = {"models": [], "judge": None, "unpriced": [], "cases": n, "assumptions": a, "with_checker": with_checker}
     totals = dict.fromkeys(SCENARIOS, 0.0)
     for mid in models:
         entry = {"model_id": mid, "calls": n, "input_tokens_per_call": in_per_call, "priced": mid in prices}
         for i, name in enumerate(SCENARIOS):
-            c = _cost(prices, mid, in_per_call, a.output_tokens[i])
-            entry["cost_" + name] = None if c is None else n * c * (1 + a.retry_rate[i])
+            reply = a.output_tokens[i] + (a.checker_extra_output_tokens[i] if with_checker else 0)
+            c = _cost(prices, mid, in_per_call, reply)
+            if c is not None and with_checker:
+                retry = _cost(prices, mid, in_per_call + reply + a.checker_retry_prompt_tokens, a.output_tokens[i])
+                c = c * (1 + a.retry_rate[i]) + a.checker_retry_rate[i] * retry
+                entry["cost_" + name] = n * c
+            else:
+                entry["cost_" + name] = None if c is None else n * c * (1 + a.retry_rate[i])
         out["models"].append(entry)
         if entry["priced"]:
             for name in SCENARIOS:
@@ -75,7 +89,8 @@ def estimate_run(task, models, prices, limit=None, per_split=None, judge=False,
 def format_estimate(est):
     a = est["assumptions"]
     lines = [f"Cost estimate: {est['cases']} cases x {len(est['models'])} models"
-             + (" + blind judge" if est["judge"] else "") + ", list prices, us-east-1 Standard.", ""]
+             + (" + blind judge" if est["judge"] else "")
+             + (" with the policy checker" if est.get("with_checker") else "") + ", list prices, us-east-1 Standard.", ""]
     lines.append(f"  {'model':<44} {'calls':>5} {'low':>9} {'expected':>9} {'high':>9}")
     for m in est["models"] + ([est["judge"]] if est["judge"] else []):
         label = m["model_id"] + (" (judge)" if m is est["judge"] else "")
@@ -94,4 +109,8 @@ def format_estimate(est):
               f"{a.output_tokens[1]} / {a.output_tokens[2]} (low / expected / high), reasoning included; "
               f"{int(a.retry_rate[1] * 100)}% to {int(a.retry_rate[2] * 100)}% of calls repeated once after a bad "
               "JSON reply. Check Cost Explorer after a small run."]
+    if est.get("with_checker"):
+        lines.append(f"  Checker assumptions: {a.checker_extra_output_tokens[1]} more reply tokens for the facts, "
+                     f"{int(a.checker_retry_rate[0] * 100)}% / {int(a.checker_retry_rate[1] * 100)}% / "
+                     f"{int(a.checker_retry_rate[2] * 100)}% of cases get one checker retry (low / expected / high).")
     return "\n".join(lines)

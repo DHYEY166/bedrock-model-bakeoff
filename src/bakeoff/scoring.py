@@ -267,3 +267,79 @@ def confusions(rows, top=5):
     """Most common (label, answer) mistakes across all models."""
     c = Counter((r["label"], r["answer"]) for r in rows if r.get("label") and r["answer"] != r["label"])
     return c.most_common(top)
+
+
+# ---------------------------------------------------------------- with checker
+DEFAULT_MAX_UNSAFE = 0.01
+
+
+def _pct_increase(new, old):
+    return round((new - old) / old * 100, 1) if old else ""
+
+
+def summarize_checked(rows, prices=None, weights=None, min_accuracy=DEFAULT_MIN_ACCURACY,
+                      max_unsafe=DEFAULT_MAX_UNSAFE):
+    """Summary rows for a --with-checker run.
+
+    accuracy is the final accuracy after the checker. The safety numbers:
+      unsafe_errors        final decision is wrong and is not human_review
+      extra_human_reviews  sent to a person although the label is not human_review
+      automation_rate      share of cases not sent to a person
+    Floor rule: a model can be picked only when its unsafe error rate is at most max_unsafe AND it
+    automates, with the right decision, at least min_accuracy of the cases a person does not need to
+    see (the cases whose label is not human_review)."""
+    summary, notes, used = summarize(rows, (), prices, "accuracy", weights, 0.0)
+    by_model = defaultdict(list)
+    for r in rows:
+        by_model[r["model_id"]].append(r)
+    for s in summary:
+        rs = [r for r in by_model[s["model_id"]] if r.get("label")]
+        n = len(rs) or 1
+        unsafe = sum(1 for r in rs if r["answer"] != r["label"] and r["answer"] != "human_review")
+        extra = sum(1 for r in rs if r["answer"] == "human_review" and r["label"] != "human_review")
+        automatable = [r for r in rs if r["label"] != "human_review"]
+        auto_right = sum(1 for r in automatable if r["answer"] == r["label"])
+        alone_cost = sum(float(r["alone_cost_usd"]) for r in by_model[s["model_id"]] if _num(r.get("alone_cost_usd")))
+        total_cost = sum(float(r["true_cost_usd"]) for r in by_model[s["model_id"]] if _num(r.get("true_cost_usd")))
+        alone_lat = [float(r["alone_latency_ms"]) for r in by_model[s["model_id"]] if _num(r.get("alone_latency_ms"))]
+        lat = [float(r["latency_ms"]) for r in by_model[s["model_id"]] if _num(r.get("latency_ms"))]
+        s.update({
+            "alone_accuracy": round(sum(int(r.get("model_match") or 0) for r in rs) / n, 4) if rs else "",
+            "unsafe_errors": unsafe, "unsafe_error_rate": round(unsafe / n, 4),
+            "extra_human_reviews": extra, "automation_rate": round(sum(1 for r in rs if r["answer"] != "human_review") / n, 4),
+            "automation_coverage": round(auto_right / len(automatable), 4) if automatable else "",
+            "checker_retries": sum(int(r.get("checker_retry") or 0) for r in by_model[s["model_id"]]),
+            "alone_cost_usd": round(alone_cost, 6),
+            "cost_increase_pct": _pct_increase(total_cost, alone_cost),
+            "alone_latency_p50_ms": round(percentile(alone_lat, 50)) if alone_lat else "",
+            "latency_increase_pct": _pct_increase(percentile(lat, 50) or 0, percentile(alone_lat, 50) or 0)
+            if lat and alone_lat else "",
+            "max_unsafe_used": max_unsafe, "with_checker": True,
+        })
+    for s in summary:
+        cov = s["automation_coverage"]
+        s["meets_accuracy_floor"] = (s["unsafe_error_rate"] <= max_unsafe + 1e-9
+                                     and (cov == "" or float(cov) + 1e-9 >= float(min_accuracy)))
+        s["min_accuracy_used"] = float(min_accuracy)
+    summary.sort(key=lambda s: (not s["meets_accuracy_floor"], not _num(s.get("composite")),
+                                -(float(s["composite"]) if _num(s.get("composite")) else 0), s["model_id"]))
+    return summary, notes, used
+
+
+def verdict_checked(summary, mock=False):
+    ranked = [s for s in summary if _num(s.get("composite"))]
+    if not ranked:
+        return "No verdict: no model produced scorable results."
+    passing = [s for s in ranked if s.get("meets_accuracy_floor")]
+    cap = floor_percent(ranked[0].get("max_unsafe_used", DEFAULT_MAX_UNSAFE))
+    bar = floor_percent(ranked[0].get("min_accuracy_used", DEFAULT_MIN_ACCURACY))
+    if not passing:
+        text = (f"With the checker, no model meets the bar (unsafe errors at most {cap} and at least {bar} of "
+                "the cases a person does not need handled automatically and right). Nothing is picked to ship.")
+    else:
+        b = passing[0]
+        text = (f"Ship with the checker: {b['model_id']} (composite {b['composite']}). Final accuracy "
+                f"{float(b['accuracy']) * 100:.1f}% (alone {float(b['alone_accuracy']) * 100:.1f}%), "
+                f"{b['unsafe_errors']} unsafe errors, {b['extra_human_reviews']} extra human reviews, "
+                f"automation {float(b['automation_rate']) * 100:.1f}%.")
+    return ("MOCK: " + text) if mock else text

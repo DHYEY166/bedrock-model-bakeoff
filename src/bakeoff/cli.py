@@ -69,6 +69,11 @@ def parse_args(argv=None):
 
     s = ap.add_argument_group("scoring")
     s.add_argument("--judge", action="store_true", help="add the blind judge (one extra call per case)")
+    s.add_argument("--with-checker", action="store_true",
+                   help="run the triage policy checker on every answer: the model also returns the judgment facts "
+                        "with quotes, the rules decide, one retry on a disagreement, then human_review")
+    s.add_argument("--max-unsafe", type=float, default=scoring.DEFAULT_MAX_UNSAFE, metavar="X",
+                   help="with --with-checker: highest unsafe error rate a model may have to be picked (default 0.01)")
     s.add_argument("--judge-model", default=judge.DEFAULT_JUDGE)
     s.add_argument("--correctness", choices=["accuracy", "judge"], default="accuracy",
                    help="correctness term in the composite score")
@@ -265,7 +270,7 @@ def _main(argv=None):
 
     cases = select_cases(task, args.limit, args.per_split)
     est = estimate.estimate_run(task, models, prices, limit=args.limit, per_split=args.per_split,
-                                judge=args.judge, judge_model=args.judge_model)
+                                judge=args.judge, judge_model=args.judge_model, with_checker=args.with_checker)
     if args.estimate or args.max_cost is not None:
         print(estimate.format_estimate(est) + "\n")
     if args.estimate:
@@ -277,7 +282,11 @@ def _main(argv=None):
         print(f"Not running: the high estimate ({est['total']['high']:.2f} USD) is above --max-cost "
               f"{args.max_cost}. Use fewer cases or models, or raise --max-cost.")
         return 1
-    answer_key = {build_prompt(task, c): task.label_of(c) for c in cases} if args.mock else None
+    if args.with_checker:
+        from bakeoff.policy_check import build_checked_prompt as _prompt
+    else:
+        _prompt = build_prompt
+    answer_key = {_prompt(task, c): task.label_of(c) for c in cases} if args.mock else None
     client = clients.runtime_client(args.region, args.mock, answer_key=answer_key, labels=task.labels,
                                     seed=args.seed, answer_field=task.answer_field)
     if args.mock:
@@ -319,7 +328,7 @@ def _main(argv=None):
                   f"(label {row['label'] or '-'}) {row['latency_ms']} ms{tag}")
 
     cfg = runner.RunConfig(max_tokens=args.max_tokens, workers=args.workers, limit=args.limit,
-                           per_split=args.per_split)
+                           per_split=args.per_split, with_checker=args.with_checker)
     rows, answers, run_skipped = runner.run_bakeoff(client, task, models, prices, cfg, progress)
     for mid, why in run_skipped.items():
         print(f"skipped {mid}: {why}")
@@ -336,16 +345,24 @@ def _main(argv=None):
                                                  args.judge_model, seed=args.seed)
 
     floor = args.min_accuracy if args.min_accuracy is not None else scoring.DEFAULT_MIN_ACCURACY
-    summary, notes, used = scoring.summarize(rows, judge_rows, prices, args.correctness, weights, floor)
+    if args.with_checker:
+        summary, notes, used = scoring.summarize_checked(rows, prices, weights, floor, args.max_unsafe)
+    else:
+        summary, notes, used = scoring.summarize(rows, judge_rows, prices, args.correctness, weights, floor)
     split_counts = {s: sum(1 for c in cases if task.split_of(c) == s) for s in task.splits()}
     meta = {"task": task.name, "region": args.region, "models": models, "cases": len(cases),
             "splits": split_counts, "dataset": args.dataset,
             "max_tokens": args.max_tokens, "judge_model": args.judge_model if args.judge else None,
             "correctness": args.correctness, "weights_requested": weights, "weights_used": used,
-            "min_accuracy": floor,
+            "min_accuracy": floor, "with_checker": bool(args.with_checker),
+            "max_unsafe": args.max_unsafe if args.with_checker else None,
             "prices_source": price_file.get("source", ""), "seconds": round(time.time() - t0, 1)}
     md = report.write_all(out_dir, rows, answers, summary, notes, used, judge_rows, judge_cost,
                           skipped, args.mock, meta, prices)
+    if args.with_checker:
+        md = md + "\n" + report.checker_markdown(summary, args.mock)
+        with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
+            fh.write(md)
     print("\n" + md)
     print(f"Results written to {out_dir}/ (summary.md, summary.csv, rows.csv"
           + (", judge.csv" if judge_rows else "") + ", answers.json, run.json)")

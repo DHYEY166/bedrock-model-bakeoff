@@ -370,3 +370,28 @@ The tests use fake Bedrock clients and a patched `boto3.client`, so they need no
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
+## With-checker mode
+
+By default each model gets the case alone. That measures the model. `--with-checker` measures the real system from bedrock-dispute-triage: the model plus the policy checker.
+
+```
+bakeoff --estimate --with-checker
+bakeoff --with-checker --out-dir results/with-checker --max-cost 5
+```
+
+How it works for each case:
+
+1. The model decides and, in the same JSON reply, answers the two judgment facts (same_order_duplicate and signed_delivery_proof) with exact quotes.
+2. Code checks every quote against the case text. A missing or made up quote is downgraded (duplicate to unsure, signed proof to no).
+3. The rules P1 to P9 decide the case in the order P3, P9, P8, P1, P5, P4, P6, P2, P7. The rules are read from `src/bakeoff/data/disputes/policy_rules.yaml`, a copy of the triage repo's `data/policy_rules.yaml` that `python -m bakeoff.sync_data --triage ../bedrock-dispute-triage` keeps up to date (`--check` reports drift). `tests/test_checker_mode.py` checks the order against policy.md and, when the triage repo sits next to this one, checks that both engines give the same decision on every bundled case.
+4. Same decision as the model: accepted. Different: one retry that shows the rule result. Still different: the case goes to human_review.
+
+One difference from the triage app: the triage app asks for the facts in a second call. Here they come in the same reply, which keeps the extra cost small.
+
+summary.md gets a "Model alone vs with checker" table with, for each model: accuracy alone and with the checker, unsafe errors (a wrong final decision that is not human_review, the key safety number), extra human reviews (sent to a person when the label is not human_review, the cost of the checker), automation rate, checker retries, and the cost and p50 latency increase over the decision call.
+
+Pick rule in this mode: a model can be picked only when its unsafe error rate is at most 1% (`--max-unsafe 0.01`) and it decides automatically and right at least 90% (`--min-accuracy`) of the cases a person does not need to see (label not human_review). With 74 cases, 1% means zero unsafe errors. A bank would rather send a case to a person than credit or deny it wrongly, so the cap is strict. The second part stops a model from passing by sending everything to a person.
+
+Cost: the estimate adds the fact tokens and one retry for 5% / 20% / 50% of cases (low / expected / high).
