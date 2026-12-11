@@ -24,3 +24,5 @@ jobs:
         run: |
           bakeoff --mock --list-models
           bakeoff --mock --models us.amazon.ergo-1.0,openai.gpt-oss-120b-1:0,cohere.command-r-plus-v1:0,us.anthropic.claude-3-5-haiku-20241022-v1:0 --judge --limit 10
+          bakeoff --estimate --judge
+          bakeoff --mock --judge --per-split 5 --out-dir /tmp/default-lineup

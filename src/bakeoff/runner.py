@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from bakeoff import errors
 from bakeoff.pricing import cost_usd
-from bakeoff.task import build_prompt, parse_reply
+from bakeoff.task import build_prompt, parse_reply, select_cases
 
 REPAIR_TEXT = ("That was not a single valid JSON object with an allowed value. "
                "Return ONLY the corrected, valid JSON object. No prose, no code fences.")
@@ -16,6 +16,7 @@ class RunConfig:
     max_tokens: int = 8192   # the Amazon Ergo model card recommends 8192 or more
     workers: int = 4         # parallel cases per model
     limit: int | None = None
+    per_split: int | None = None   # first N cases of every split (wins over limit)
 
 
 def text_of(resp):
@@ -53,7 +54,8 @@ def run_case(client, task, model_id, case, prices, max_tokens):
     messages = [{"role": "user", "content": [{"text": prompt}]}]
     label = task.label_of(case)
     row = {
-        "model_id": model_id, "case_id": task.case_id(case), "label": label, "answer": "INVALID",
+        "model_id": model_id, "case_id": task.case_id(case), "split": task.split_of(case), "label": label,
+        "answer": "INVALID",
         "match": 0, "json_valid_first": 0, "repair_retry": 0, "input_tokens": 0, "output_tokens": 0,
         "first_cost_usd": "", "true_cost_usd": "", "latency_ms": "", "bedrock_latency_ms": "",
         "stop_reason": "", "error": "", "mock": int(getattr(client, "simulated", False)),
@@ -111,7 +113,7 @@ def run_bakeoff(client, task, models, prices, cfg=None, progress=None):
     final reply text. skipped maps model_id to the reason.
     """
     cfg = cfg or RunConfig()
-    cases = task.cases[: cfg.limit] if cfg.limit else list(task.cases)
+    cases = select_cases(task, cfg.limit, cfg.per_split)
     rows, answers, skipped = [], {}, {}
     total = len(models) * len(cases)
     done = 0

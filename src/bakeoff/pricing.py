@@ -21,6 +21,7 @@ def load_prices(path=None):
         if not isinstance(p, dict) or "input" not in p or "output" not in p:
             raise ValueError(f"{path}: price for {mid} needs 'input' and 'output' (USD per 1M tokens)")
     data.setdefault("contenders", [])
+    data.setdefault("extras", [])
     return data
 
 

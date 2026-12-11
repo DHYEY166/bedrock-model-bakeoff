@@ -4,7 +4,7 @@ import json
 import os
 
 from bakeoff.mock import MOCK_BANNER
-from bakeoff.scoring import confusions, verdict
+from bakeoff.scoring import confusions, splits_in, summarize_by_split, verdict
 
 SUMMARY_COLS = [
     ("model_id", "model"), ("accuracy", "exact match"), ("judge_avg_0_10", "judge 0-10"),
@@ -37,6 +37,28 @@ def _fmt(key, v):
     return "" if v is None else str(v)
 
 
+def split_markdown(summary, rows):
+    """A table of accuracy per split, or an empty list when the run has no splits."""
+    names = splits_in(rows)
+    if not names:
+        return []
+    head = ["model"] + [f"{n} ({next((s.get('cases_' + n) for s in summary if s.get('cases_' + n)), 0)} cases)"
+                        for n in names]
+    if len(names) == 2:
+        head.append("change")
+    lines = ["", "### Results by split", "", "Exact match accuracy on each split. The holdout cases were not used "
+             "to write the policy, so a big drop there means the model leans on the original cases.", "",
+             "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for s in summary:
+        accs = [s.get(f"accuracy_{n}", "") for n in names]
+        cells = [s["model_id"]] + [f"{float(a) * 100:.1f}%" if a not in ("", None) else "n/a" for a in accs]
+        if len(names) == 2:
+            both = all(a not in ("", None) for a in accs)
+            cells.append(f"{(float(accs[1]) - float(accs[0])) * 100:+.1f} pts" if both else "n/a")
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines
+
+
 def summary_markdown(summary, notes, weights, rows, mock=False, skipped=None, judge_cost=None,
                      task_name="", region=""):
     lines = []
@@ -57,6 +79,7 @@ def summary_markdown(summary, notes, weights, rows, mock=False, skipped=None, ju
                  f"{summary[0]['correctness_source'] if summary else 'n/a'}.")
     lines.append("")
     lines.append(f"**{verdict(summary, mock)}**")
+    lines += split_markdown(summary, rows)
     for n in notes:
         lines += ["", f"Note: {n}"]
     if judge_cost is not None:
@@ -72,10 +95,13 @@ def summary_markdown(summary, notes, weights, rows, mock=False, skipped=None, ju
 
 
 def write_all(out_dir, rows, answers, summary, notes, weights, judge_rows=None, judge_cost=None,
-              skipped=None, mock=False, meta=None):
+              skipped=None, mock=False, meta=None, prices=None):
     os.makedirs(out_dir, exist_ok=True)
     write_csv(os.path.join(out_dir, "rows.csv"), rows)
     write_csv(os.path.join(out_dir, "summary.csv"), summary)
+    by_split = summarize_by_split(rows, prices)
+    if by_split:
+        write_csv(os.path.join(out_dir, "by_split.csv"), by_split)
     if judge_rows:
         write_csv(os.path.join(out_dir, "judge.csv"), judge_rows)
     if answers is not None:

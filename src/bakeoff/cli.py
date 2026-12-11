@@ -1,6 +1,7 @@
 """Command line for the Bedrock model bake-off.
 
 Examples:
+  bakeoff --estimate --judge
   bakeoff --mock --list-models
   bakeoff --mock --models us.amazon.ergo-1.0,openai.gpt-oss-120b-1:0 --judge
   bakeoff --list-models
@@ -14,11 +15,11 @@ import os
 import sys
 import time
 
-from bakeoff import catalog, clients, judge, report, runner, scoring
+from bakeoff import catalog, clients, estimate, judge, report, runner, scoring
 from bakeoff.mock import MOCK_BANNER
-from bakeoff.paths import EXAMPLE_TASK
+from bakeoff.paths import FULL_TASK
 from bakeoff.pricing import load_prices
-from bakeoff.task import build_prompt, load_task
+from bakeoff.task import build_prompt, load_task, select_cases
 
 
 def parse_args(argv=None):
@@ -32,6 +33,10 @@ def parse_args(argv=None):
     g.add_argument("--label-column", help="column with the expected answer (default: label)")
     g.add_argument("--labels", help="allowed answers, comma separated (default: values in the label column)")
     g.add_argument("--answer-field", help="JSON key the model must fill (default: decision)")
+    g.add_argument("--hidden-columns", help="columns that are never sent to a model, comma separated")
+    g.add_argument("--split-column", help="column that names the split of each case (for results by split)")
+    g.add_argument("--dataset", choices=["all", "original", "holdout"], default="all",
+                   help="bundled dispute cases to run: all 74, the original 40, or the 34 holdout cases (default all)")
 
     m = ap.add_argument_group("models")
     m.add_argument("--region", default="us-east-1", help="Bedrock Region to list and call models in")
@@ -46,6 +51,11 @@ def parse_args(argv=None):
     r = ap.add_argument_group("run")
     r.add_argument("--mock", action="store_true", help="no AWS calls, fake models and answers (testing only)")
     r.add_argument("--limit", type=int, help="only the first N cases (cheap smoke test)")
+    r.add_argument("--per-split", type=int, help="only the first N cases of every split (smoke test on both splits)")
+    r.add_argument("--estimate", action="store_true",
+                   help="print a cost estimate from prices.json and exit. No AWS credentials needed")
+    r.add_argument("--max-cost", type=float, metavar="USD",
+                   help="stop before any call when the HIGH cost estimate is above this many USD")
     r.add_argument("--workers", type=int, default=4, help="parallel cases per model (default 4)")
     r.add_argument("--max-tokens", type=int, default=8192,
                    help="maxTokens for every model (default 8192, the Amazon Ergo model card recommends 8192+)")
@@ -137,21 +147,24 @@ def _main(argv=None):
         mock = any(str(r.get("mock")) == "1" for r in rows)
         md = report.summary_markdown(summary, notes, used, rows, mock)
         report.write_csv(os.path.join(out_dir, "summary.csv"), summary)
+        report.write_csv(os.path.join(out_dir, "by_split.csv"), scoring.summarize_by_split(rows, prices))
         with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
             fh.write(md)
         print(md)
         return 0
 
-    if args.data or args.policy:
-        task = load_task(config=args.task, data=args.data, policy=args.policy, id_column=args.id_column,
-                         label_column=args.label_column,
-                         labels=args.labels.split(",") if args.labels else None,
-                         answer_field=args.answer_field)
-    else:
-        task = load_task(config=args.task or EXAMPLE_TASK, id_column=args.id_column,
-                         label_column=args.label_column,
-                         labels=args.labels.split(",") if args.labels else None,
-                         answer_field=args.answer_field)
+    hidden = [x.strip() for x in args.hidden_columns.split(",") if x.strip()] if args.hidden_columns else None
+    custom = bool(args.data or args.policy)
+    task = load_task(config=args.task if custom else (args.task or FULL_TASK),
+                     data=args.data, policy=args.policy, id_column=args.id_column,
+                     label_column=args.label_column,
+                     labels=args.labels.split(",") if args.labels else None,
+                     answer_field=args.answer_field, hidden_columns=hidden, split_column=args.split_column)
+    if args.dataset != "all":
+        try:
+            task = task.only_split(args.dataset)
+        except ValueError as e:
+            raise SystemExit(f"--dataset {args.dataset}: {e}")
 
     if args.models and args.pick:
         raise SystemExit("Use either --models or --pick, not both.")
@@ -168,7 +181,20 @@ def _main(argv=None):
     if not confirm_many(len(models), args):
         return 1
 
-    cases = task.cases[: args.limit] if args.limit else task.cases
+    cases = select_cases(task, args.limit, args.per_split)
+    est = estimate.estimate_run(task, models, prices, limit=args.limit, per_split=args.per_split,
+                                judge=args.judge, judge_model=args.judge_model)
+    if args.estimate or args.max_cost is not None:
+        print(estimate.format_estimate(est) + "\n")
+    if args.estimate:
+        if args.max_cost is not None and est["total"]["high"] > args.max_cost:
+            print(f"The high estimate ({est['total']['high']:.2f} USD) is above --max-cost {args.max_cost}.")
+            return 1
+        return 0
+    if args.max_cost is not None and est["total"]["high"] > args.max_cost:
+        print(f"Not running: the high estimate ({est['total']['high']:.2f} USD) is above --max-cost "
+              f"{args.max_cost}. Use fewer cases or models, or raise --max-cost.")
+        return 1
     answer_key = {build_prompt(task, c): task.label_of(c) for c in cases} if args.mock else None
     client = clients.runtime_client(args.region, args.mock, answer_key=answer_key, labels=task.labels,
                                     seed=args.seed, answer_field=task.answer_field)
@@ -192,6 +218,10 @@ def _main(argv=None):
     calls = len(models) * len(cases) + (len(cases) if args.judge else 0)
     print(f"Task: {task.name}. {len(models)} models x {len(cases)} cases"
           + (" + blind judge" if args.judge else "") + f" = about {calls} calls (plus any repair retries).")
+    if not args.mock:
+        t = est["total"]
+        print(f"Estimated cost: low {t['low']:.2f}, expected {t['expected']:.2f}, high {t['high']:.2f} USD "
+              "(see --estimate for the assumptions).")
     print("Models: " + ", ".join(models) + "\n")
 
     t0 = time.time()
@@ -206,7 +236,8 @@ def _main(argv=None):
             print(f"  [{done}/{total}] {model_id} {row['case_id']}: {row['answer']} "
                   f"(label {row['label'] or '-'}) {row['latency_ms']} ms{tag}")
 
-    cfg = runner.RunConfig(max_tokens=args.max_tokens, workers=args.workers, limit=args.limit)
+    cfg = runner.RunConfig(max_tokens=args.max_tokens, workers=args.workers, limit=args.limit,
+                           per_split=args.per_split)
     rows, answers, run_skipped = runner.run_bakeoff(client, task, models, prices, cfg, progress)
     for mid, why in run_skipped.items():
         print(f"skipped {mid}: {why}")
@@ -223,12 +254,14 @@ def _main(argv=None):
                                                  args.judge_model, seed=args.seed)
 
     summary, notes, used = scoring.summarize(rows, judge_rows, prices, args.correctness, weights)
+    split_counts = {s: sum(1 for c in cases if task.split_of(c) == s) for s in task.splits()}
     meta = {"task": task.name, "region": args.region, "models": models, "cases": len(cases),
+            "splits": split_counts, "dataset": args.dataset,
             "max_tokens": args.max_tokens, "judge_model": args.judge_model if args.judge else None,
             "correctness": args.correctness, "weights_requested": weights, "weights_used": used,
             "prices_source": price_file.get("source", ""), "seconds": round(time.time() - t0, 1)}
     md = report.write_all(out_dir, rows, answers, summary, notes, used, judge_rows, judge_cost,
-                          skipped, args.mock, meta)
+                          skipped, args.mock, meta, prices)
     print("\n" + md)
     print(f"Results written to {out_dir}/ (summary.md, summary.csv, rows.csv"
           + (", judge.csv" if judge_rows else "") + ", answers.json, run.json)")

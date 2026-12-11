@@ -42,6 +42,7 @@ def summarize(rows, judge_rows=(), prices=None, correctness="accuracy", weights=
         if _num(j.get("judge_score")):
             judge[j["model_id"]].append(float(j["judge_score"]))
 
+    split_names = splits_in(rows)
     out = []
     for model_id, rs in by_model.items():
         labeled = [r for r in rs if r.get("label")]
@@ -75,6 +76,10 @@ def summarize(rows, judge_rows=(), prices=None, correctness="accuracy", weights=
             "latency_p50_ms": round(percentile(lat, 50)) if lat else "",
             "latency_p95_ms": round(percentile(lat, 95)) if lat else "",
         })
+        for name in split_names:
+            part = [r for r in labeled if r.get("split") == name]
+            out[-1][f"cases_{name}"] = sum(1 for r in rs if r.get("split") == name)
+            out[-1][f"accuracy_{name}"] = round(sum(int(r["match"]) for r in part) / len(part), 4) if part else ""
 
     def corr(s):
         if correctness == "judge":
@@ -124,6 +129,45 @@ def summarize(rows, judge_rows=(), prices=None, correctness="accuracy", weights=
         s["correctness_source"] = correctness
     out.sort(key=lambda s: (s["composite"] == "", -(s["composite"] or 0), s["model_id"]))
     return out, notes, used
+
+
+def splits_in(rows):
+    """Split names in the order they first appear in the rows. Empty when rows have no split."""
+    seen = []
+    for r in rows:
+        s = r.get("split") or ""
+        if s and s not in seen:
+            seen.append(s)
+    return seen
+
+
+def summarize_by_split(rows, prices=None):
+    """One row per model and split: cases, accuracy, JSON validity, cost and p50 latency."""
+    names = splits_in(rows)
+    out = []
+    for name in names:
+        by_model = defaultdict(list)
+        for r in rows:
+            if r.get("split") == name:
+                by_model[r["model_id"]].append(r)
+        for model_id, rs in by_model.items():
+            labeled = [r for r in rs if r.get("label")]
+            lat = [float(r["latency_ms"]) for r in rs
+                   if _num(r.get("latency_ms")) and not str(r.get("error", "")).startswith("call error")]
+            if prices is not None:
+                cost = (sum(cost_usd(prices, model_id, int(r["input_tokens"]), int(r["output_tokens"])) or 0
+                            for r in rs) if model_id in prices else None)
+            else:
+                cost = sum(float(r["true_cost_usd"]) for r in rs) if all(_num(r.get("true_cost_usd")) for r in rs) else None
+            out.append({
+                "split": name, "model_id": model_id, "cases": len(rs), "labeled_cases": len(labeled),
+                "accuracy": round(sum(int(r["match"]) for r in labeled) / len(labeled), 4) if labeled else "",
+                "json_valid_first_rate": round(sum(int(r["json_valid_first"]) for r in rs) / len(rs), 4),
+                "invalid_answers": sum(1 for r in rs if r["answer"] == "INVALID"),
+                "true_cost_usd": round(cost, 6) if cost is not None else NO_PRICE,
+                "latency_p50_ms": round(percentile(lat, 50)) if lat else "",
+            })
+    return out
 
 
 def verdict(summary, mock=False):

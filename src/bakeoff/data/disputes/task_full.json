@@ -1,0 +1,31 @@
+{
+  "name": "Card dispute triage (synthetic): 40 cases plus 34 holdout cases",
+  "policy": "policy.md",
+  "id_column": "dispute_id",
+  "label_column": "label",
+  "answer_field": "decision",
+  "labels": [
+    "auto_credit",
+    "request_info",
+    "escalate_fraud",
+    "deny_with_reason",
+    "human_review"
+  ],
+  "case_title": "DISPUTE CASE",
+  "system": "You are a card dispute triage assistant at a fictional bank. Follow the policy exactly. Reply with ONE JSON object and nothing else.",
+  "extra_fields": {
+    "confidence": "number from 0 to 1",
+    "policy_clause": "the main clause, for example \"P2\"",
+    "reason": "one or two short plain sentences",
+    "missing_info": "list of strings, empty if nothing is missing"
+  },
+  "hidden_columns": [
+    "label_rationale",
+    "kind"
+  ],
+  "split_column": "split",
+  "splits": {
+    "original": "disputes.csv",
+    "holdout": "disputes_holdout.csv"
+  }
+}
