@@ -15,7 +15,7 @@ REPAIR_TEXT = ("That was not a single valid JSON object with an allowed value. "
 class RunConfig:
     max_tokens: int = 8192   # the Amazon Ergo model card recommends 8192 or more
     with_checker: bool = False   # run the policy checker on every answer (policy_check.py)
-    retry_mode: str = "answer"   # checker retry message: "answer" shows the rules' decision, "facts" does not
+    retry_mode: str = "facts"    # checker retry message: "facts" (default) does not show the rules' decision, "answer" does
     workers: int = 4         # parallel cases per model
     limit: int | None = None
     per_split: int | None = None   # first N cases of every split (wins over limit)

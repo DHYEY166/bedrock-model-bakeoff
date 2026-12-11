@@ -398,7 +398,9 @@ Cost: the estimate adds the fact tokens and one retry for 5% / 20% / 50% of case
 
 ### Retry mode
 
-`--retry-mode answer` (default) is the current retry message, which tells the model the rules' decision and the deciding rule. `--retry-mode facts` sends the same message without those two, so the model is not told the answer. It only works with `--with-checker`. The mode is saved in run.json, shown in summary.md and the app, and kept by `--rescore`.
+`--retry-mode facts` (default) sends the retry message without the rules' decision and the deciding rule, so the model is not told the answer. `--retry-mode answer` keeps both, for comparison.
+
+Facts is the default because showing the answer inflated some scores. With the checker, with-checker accuracy in answer mode and in facts mode was: gpt-oss-120b 97.3% and 98.7%, Ergo 98.7% and 98.7%, gpt-oss-20b 96.0% and 97.3%, Mistral 100% and 90.5%, Qwen 96.0% and 83.8%, Nova 96.0% and 77.0%, DeepSeek 91.9% and 74.3%. In facts mode the ship pick was gpt-oss-20b. Older runs whose run.json has no retry mode are labeled `answer`, because they were run with the answer shown. It only works with `--with-checker`. The mode is saved in run.json, shown in summary.md and the app, and kept by `--rescore`.
 
 ```
 bakeoff --with-checker --retry-mode facts --out-dir results/with-checker-facts --max-cost 5

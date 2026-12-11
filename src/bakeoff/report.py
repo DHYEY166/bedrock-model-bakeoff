@@ -190,8 +190,10 @@ def checker_markdown(summary, mock=False, retry_mode="answer"):
              "",
              "Agrees with rules first try is the share of cases where the model's first decision already matched "
              "the rules applied to its own extracted facts. A low value with many retries means the checker did "
-             "most of the work. The retry message tells the model the rules' decision and the deciding rule, so a "
-             "model can pass the retry by copying that decision.",
+             "most of the work." + (" The retry message tells the model the rules' decision and the deciding rule, "
+                                    "so a model can pass the retry by copying that decision."
+                                    if (retry_mode or "answer") == "answer" else
+                                    " The retry did not include the answer."),
              "Model alone is the decision the model gave in its first reply. With checker is the final decision "
              "after the policy rules and at most one retry. An unsafe error is a wrong final decision that is not "
              "human_review. An extra human review is a case sent to a person when the label is not human_review.", "",

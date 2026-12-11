@@ -72,9 +72,9 @@ def parse_args(argv=None):
     s.add_argument("--with-checker", action="store_true",
                    help="run the triage policy checker on every answer: the model also returns the judgment facts "
                         "with quotes, the rules decide, one retry on a disagreement, then human_review")
-    s.add_argument("--retry-mode", choices=["answer", "facts"], default="answer",
-                   help="with --with-checker: the checker retry message. answer (default) tells the model the rules' "
-                        "decision and rule id. facts leaves both out, so the model is not told the answer")
+    s.add_argument("--retry-mode", choices=["answer", "facts"], default="facts",
+                   help="with --with-checker: the checker retry message. facts (default) leaves both out, so the model is not told the answer. answer tells the model the rules' "
+                        "decision and rule id, for comparison")
     s.add_argument("--max-unsafe", type=float, default=scoring.DEFAULT_MAX_UNSAFE, metavar="X",
                    help="with --with-checker: highest unsafe error rate a model may have to be picked (default 0.01)")
     s.add_argument("--judge-model", default=judge.DEFAULT_JUDGE)
@@ -90,6 +90,9 @@ def parse_args(argv=None):
                         "Writes in place, or to --out-dir when it is given")
     ap.set_defaults(out_dir=None)
     args = ap.parse_args(argv)
+    import sys
+    given = sys.argv[1:] if argv is None else list(argv)
+    args.retry_mode_given = any(a == "--retry-mode" or a.startswith("--retry-mode=") for a in given)
     if args.min_accuracy is not None and not 0 <= args.min_accuracy <= 1:
         ap.error("--min-accuracy must be between 0 and 1, for example 0.90")
     return args
@@ -218,7 +221,7 @@ def confirm_many(n, args, input_fn=input):
 
 def _main(argv=None):
     args = parse_args(argv)
-    if args.retry_mode != "answer" and not args.with_checker and not (args.rescore or args.score_only):
+    if getattr(args, "retry_mode_given", False) and not args.with_checker and not (args.rescore or args.score_only):
         raise SystemExit("--retry-mode only works with --with-checker.")
     weights = parse_weights(args.weights)
     price_file = load_prices(args.prices)
@@ -343,7 +346,8 @@ def _main(argv=None):
                   f"(label {row['label'] or '-'}) {row['latency_ms']} ms{tag}")
 
     cfg = runner.RunConfig(max_tokens=args.max_tokens, workers=args.workers, limit=args.limit,
-                           per_split=args.per_split, with_checker=args.with_checker, retry_mode=args.retry_mode)
+                           per_split=args.per_split, with_checker=args.with_checker,
+                           retry_mode=args.retry_mode or "facts")
     rows, answers, run_skipped = runner.run_bakeoff(client, task, models, prices, cfg, progress)
     for mid, why in run_skipped.items():
         print(f"skipped {mid}: {why}")
@@ -371,7 +375,7 @@ def _main(argv=None):
             "correctness": args.correctness, "weights_requested": weights, "weights_used": used,
             "min_accuracy": floor, "with_checker": bool(args.with_checker),
             "max_unsafe": args.max_unsafe if args.with_checker else None,
-            "retry_mode": args.retry_mode if args.with_checker else None,
+            "retry_mode": (args.retry_mode or "facts") if args.with_checker else None,
             "prices_source": price_file.get("source", ""), "seconds": round(time.time() - t0, 1)}
     md = report.write_all(out_dir, rows, answers, summary, notes, used, judge_rows, judge_cost,
                           skipped, args.mock, meta, prices)

@@ -356,7 +356,9 @@ def render_results(r):
                 st.session_state["_scatter_last"] = picked
                 st.session_state["detail_model"] = picked
             c1.markdown('<span class="small-note">Click a point to open that model below. Point size is p95 '
-                        'latency. The red band is under the accuracy floor.</span>', unsafe_allow_html=True)
+                        + ('latency. The red band marks models that do not pass the checker pick rule.'
+                           if checked else 'latency. The red band is under the accuracy floor.')
+                        + '</span>', unsafe_allow_html=True)
         else:
             c1.info("No cost data to plot. Add prices to prices.json and run --score-only.")
         if lat is not None:
@@ -784,9 +786,9 @@ with tab_run:
     with_checker = st.toggle("With checker (dispute task only)", key="with_checker", value=False,
                              help="Each model also returns the judgment facts with quotes. The triage policy rules "
                                   "check its answer, give one retry on a disagreement, then send the case to a person.")
-    retry_mode = "answer"
+    retry_mode = "facts"
     if with_checker:
-        retry_mode = st.radio("Checker retry message", ["answer", "facts"], key="retry_mode", horizontal=True,
+        retry_mode = st.radio("Checker retry message", ["facts", "answer"], key="retry_mode", horizontal=True,
                               help="answer: the retry tells the model the rules' decision and rule id. facts: both "
                                    "are left out, so the model is not told the answer.")
     judge_model = b2.text_input("Judge model", value=judge.DEFAULT_JUDGE, disabled=not use_judge)
