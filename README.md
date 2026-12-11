@@ -395,3 +395,11 @@ summary.md gets a "Model alone vs with checker" table with, for each model: accu
 Pick rule in this mode: a model can be picked only when its unsafe error rate is at most 1% (`--max-unsafe 0.01`) and it decides automatically and right at least 90% (`--min-accuracy`) of the cases a person does not need to see (label not human_review). With 74 cases, 1% means zero unsafe errors. A bank would rather send a case to a person than credit or deny it wrongly, so the cap is strict. The second part stops a model from passing by sending everything to a person.
 
 Cost: the estimate adds the fact tokens and one retry for 5% / 20% / 50% of cases (low / expected / high).
+
+### Retry mode
+
+`--retry-mode answer` (default) is the current retry message, which tells the model the rules' decision and the deciding rule. `--retry-mode facts` sends the same message without those two, so the model is not told the answer. It only works with `--with-checker`. The mode is saved in run.json, shown in summary.md and the app, and kept by `--rescore`.
+
+```
+bakeoff --with-checker --retry-mode facts --out-dir results/with-checker-facts --max-cost 5
+```
