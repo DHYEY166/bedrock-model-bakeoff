@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from bakeoff import catalog, clients, estimate, judge, report, runner, scoring
+from bakeoff import catalog, clients, estimate, explore, judge, report, runner, scoring
 from bakeoff import results as R
 from bakeoff.mock import MOCK_BANNER
 from bakeoff.paths import EXAMPLE_RESULTS, FULL_TASK
@@ -92,16 +92,17 @@ def leaderboard_config(splits):
         "Model": st.column_config.TextColumn("Model", width="medium"),
         "Score": st.column_config.NumberColumn("Score", format="%.3f", width="small",
                                               help="Composite: 0.6 correctness, 0.2 cost, 0.2 latency by default"),
-        "Accuracy (%)": st.column_config.ProgressColumn("Accuracy (%)", min_value=0, max_value=100, format="%.1f",
-                                                        width="medium"),
+        "Accuracy (%)": st.column_config.ProgressColumn("Accuracy", min_value=0, max_value=100, format="%.1f%%",
+                                                        width="medium", help="Exact match with the label"),
         "Judge (0-10)": st.column_config.NumberColumn("Judge (0-10)", format="%.1f"),
         "JSON valid (%)": st.column_config.NumberColumn("JSON valid (%)", format="%.0f",
                                                         help="Valid JSON on the first try"),
-        "Cost per 1k": st.column_config.NumberColumn("Cost per 1k cases", format="$%.2f"),
+        "Cost per 1k": st.column_config.NumberColumn("Cost per 1k cases", format="$%.4f",
+                                                     help="True cost for 1,000 cases at list prices"),
         "p50 (ms)": st.column_config.NumberColumn("p50 (ms)", format="%d"),
     }
     for s in splits:
-        cfg[f"{s.capitalize()} (%)"] = st.column_config.NumberColumn(f"{s.capitalize()} (%)", format="%.1f")
+        cfg[f"{s.capitalize()} (%)"] = st.column_config.NumberColumn(s.capitalize(), format="%.1f%%")
     return cfg
 
 
@@ -143,6 +144,14 @@ def color_matrix(frame, models):
     return css
 
 
+def _color_result_col(f):
+    css = pd.DataFrame("", index=f.index, columns=f.columns)
+    if "Result" in f.columns:
+        css.loc[f["Result"] == "Right", "Result"] = f"background-color: {P['success_soft']}; color: {P['success']}"
+        css.loc[f["Result"] == "Wrong", "Result"] = f"background-color: {P['danger_soft']}; color: {P['danger']}"
+    return css
+
+
 def show_frame(frame, styler=None, config=None, height=None):
     kwargs = {"hide_index": True, "width": "stretch"}
     if config:
@@ -150,6 +159,51 @@ def show_frame(frame, styler=None, config=None, height=None):
     if height:
         kwargs["height"] = height
     st.dataframe(styler if styler is not None else frame, **kwargs)
+
+
+def _set_what_if(r):
+    s = explore.run_settings(r)
+    st.session_state["wi_w_correctness"] = float(s["weights"]["correctness"])
+    st.session_state["wi_w_cost"] = float(s["weights"]["cost"])
+    st.session_state["wi_w_latency"] = float(s["weights"]["latency"])
+    st.session_state["wi_floor"] = int(round(s["min_accuracy"] * 100))
+    st.session_state["wi_correctness"] = s["correctness"] if r.judge_rows or s["correctness"] != "judge" \
+        else "accuracy"
+
+
+def render_what_if(r, path):
+    """Sliders that score the saved rows again with other settings. No model is called."""
+    if st.session_state.get("_wi_for") != path:
+        st.session_state["_wi_for"] = path
+        _set_what_if(r)
+    st.markdown(ui.section("What if", "Move these to re-rank the saved results on the spot. Nothing is sent to "
+                                      "a model. The scoring code is the same as the command line."),
+                unsafe_allow_html=True)
+    w1, w2, w3, w4, w5 = st.columns([1.2, 1.2, 1.2, 1.4, 1.4])
+    wc = w1.slider("Weight: correctness", 0.0, 1.0, step=0.05, key="wi_w_correctness",
+                   help="Share of the composite score for correctness")
+    wk = w2.slider("Weight: cost", 0.0, 1.0, step=0.05, key="wi_w_cost", help="Share for true cost")
+    wl = w3.slider("Weight: latency", 0.0, 1.0, step=0.05, key="wi_w_latency", help="Share for median latency")
+    floor = w4.slider("Accuracy floor", 0, 100, step=1, format="%d%%", key="wi_floor",
+                      help="A model under this exact match accuracy is listed but never picked to ship")
+    corr = w5.radio("Correctness from", ["accuracy", "judge"], key="wi_correctness", horizontal=True,
+                    disabled=not r.judge_rows,
+                    help="Exact match with the labels, or the blind judge average / 10. Needs a judge run.")
+    weights = {"correctness": wc, "cost": wk, "latency": wl}
+    changed = not explore.is_run_settings(r, weights, floor / 100, corr)
+    b1, b2 = st.columns([1, 4])
+    b1.button("Reset to run settings", key="wi_reset", on_click=_set_what_if, args=(r,), disabled=not changed)
+    if changed:
+        b2.markdown(ui.chips([("What if view: these settings differ from the saved run", "warn")]),
+                    unsafe_allow_html=True)
+    if wc + wk + wl <= 0:
+        st.error("At least one weight must be above 0. Showing the run settings.")
+        return r
+    try:
+        return explore.what_if(r, weights, floor / 100, corr)
+    except ValueError as e:
+        st.error(str(e))
+        return r
 
 
 def render_results(r):
@@ -237,10 +291,18 @@ def render_results(r):
                                "Higher means more accurate, further left means cheaper, a bigger bubble means slower."),
                     unsafe_allow_html=True)
         c1, c2 = st.columns([3, 2])
-        trade = charts.tradeoff_chart(board)
+        trade = charts.scatter_chart(board, floor)
         lat = charts.latency_chart(board)
         if trade is not None:
-            c1.altair_chart(trade, width="stretch")
+            with c1:
+                ev = st.altair_chart(trade, width="stretch", on_select="rerun", selection_mode="pick",
+                                     key="scatter")
+            picked = _picked(ev, "pick", "model_id")
+            if picked and picked != st.session_state.get("_scatter_last"):
+                st.session_state["_scatter_last"] = picked
+                st.session_state["detail_model"] = picked
+            c1.markdown('<span class="small-note">Click a point to open that model below. Point size is p95 '
+                        'latency. The red band is under the accuracy floor.</span>', unsafe_allow_html=True)
         else:
             c1.info("No cost data to plot. Add prices to prices.json and run --score-only.")
         if lat is not None:
@@ -274,19 +336,42 @@ def render_results(r):
         with c2:
             show_frame(pd.DataFrame(table), config=cfg, height=min(420, 38 + 35 * len(table)))
 
+    render_model_detail(r, board)
+    render_mistakes(r, board)
+    render_head_to_head(r, board)
+
     # ---------------------------------------------------------- case explorer
     st.markdown(ui.section("Case explorer", "Every case and what each model answered. Green matches the "
                                             "expected answer, red does not."), unsafe_allow_html=True)
     if "matrix_split" in st.session_state and st.session_state["matrix_split"] not in ["all"] + r.splits:
         del st.session_state["matrix_split"]
-    f1, f2, f3 = st.columns([2, 2, 3])
-    split = f1.radio("Split", ["all"] + r.splits, horizontal=True, key="matrix_split")
-    only_misses = f2.toggle("Only cases with a miss", key="matrix_misses")
-    query = f3.text_input("Find a case ID", key="matrix_query", placeholder="for example H-2007")
-    matrix = R.case_matrix(r, split=split, only_misses=only_misses, query=query)
+    labels_seen = sorted({x.get("label", "") for x in r.rows if x.get("label")})
+    if st.session_state.get("matrix_label") not in ["all"] + labels_seen:
+        st.session_state.pop("matrix_label", None)
+    f1, f2, f3, f4, f5 = st.columns([2, 2, 1.4, 1.4, 2])
+    split = f1.radio("Split", ["all"] + r.splits, horizontal=True, key="matrix_split",
+                     help="Original cases were used to write the policy. Holdout cases were not.")
+    label_pick = f2.selectbox("Expected label", ["all"] + labels_seen, key="matrix_label")
+    only_misses = f3.toggle("Any model wrong", key="matrix_misses", help="Cases where at least one model missed")
+    disagree = f4.toggle("Models disagree", key="matrix_disagree", help="Cases where models gave different answers")
+    query = f5.text_input("Find a case ID", key="matrix_query", placeholder="for example H-2007")
+    cell = st.session_state.get("cell_filter")
+    case_ids = None
+    if cell:
+        case_ids = explore.cases_in_cell(r, cell["label"], cell["answer"], cell.get("model_id"))
+        who = R.display_name(cell["model_id"]) if cell.get("model_id") else "any model"
+        k1, k2 = st.columns([5, 1])
+        k1.markdown(ui.chips([(f"Filtered: expected {cell['label']}, {who} answered {cell['answer']} "
+                               f"({len(case_ids)} cases)", "accent")]), unsafe_allow_html=True)
+        k2.button("Clear filter", key="clear_cell_filter", on_click=lambda: st.session_state.pop("cell_filter", None))
+    matrix = R.case_matrix(r, split=split, only_misses=only_misses, query=query, label=label_pick,
+                           disagree=disagree, case_ids=case_ids)
     models = [b["model_id"] for b in board]
     names = [R.display_name(m) for m in models]
     if matrix:
+        st.markdown(answer_chips_html(matrix[:25], models), unsafe_allow_html=True)
+        if len(matrix) > 25:
+            st.caption(f"Chips show the first 25 cases. The table below has all {len(matrix)}.")
         data = []
         for m in matrix:
             row = {"Case": m["case_id"], "Split": m["split"], "Expected": m["label"], "Misses": m["misses"]}
@@ -318,11 +403,162 @@ def render_results(r):
         cols = st.columns(max(1, min(4, len(r.files))))
         for i, (name, path) in enumerate(r.files.items()):
             if name in ("summary.md", "summary.csv", "rows.csv", "by_split.csv"):
-                cols[i % len(cols)].download_button(name, Path(path).read_bytes(), name, key=f"dl_{name}")
+                cols[i % len(cols)].download_button(f"Download {name}", Path(path).read_bytes(), name,
+                                                    key=f"dl_{name}", help=f"The {name} file of this run")
     st.markdown(f'<p class="small-note" style="margin-top:1.5rem">Prices: {escape(price_file["tier"])} list '
                 f'prices in {escape(price_file["region"])}, retrieved {escape(price_file["retrieved_at"])}. '
                 'Costs are computed from the tokens each call used. Check Cost Explorer for the bill.</p>',
                 unsafe_allow_html=True)
+
+
+def _picked(ev, param, field):
+    """The value of one field in a chart selection event, or None."""
+    try:
+        sel = ev.selection.get(param) if hasattr(ev, "selection") else ev["selection"].get(param)
+    except Exception:  # noqa: BLE001
+        return None
+    if isinstance(sel, list) and sel:
+        return sel[0].get(field)
+    if isinstance(sel, dict):
+        v = sel.get(field)
+        return v[0] if isinstance(v, list) and v else v
+    return None
+
+
+def answer_chips_html(matrix, models):
+    out = ['<div class="chiprows">']
+    for m in matrix:
+        chips_ = []
+        for mid in models:
+            a = m["answers"].get(mid)
+            if not a:
+                continue
+            cls = "ok" if a["match"] else "miss"
+            chips_.append(f'<span class="achip achip-{cls}" title="{escape(R.display_name(mid))}">'
+                          f'<b>{escape(R.display_name(mid))}</b> {escape(a["answer"])}</span>')
+        out.append(f'<div class="chiprow"><span class="cid">{escape(m["case_id"])}</span>'
+                   f'{ui.tag(m["label"] or "none", "label")}{"".join(chips_)}</div>')
+    return "".join(out) + "</div>"
+
+
+def render_model_detail(r, board):
+    models = [b["model_id"] for b in board]
+    if not models:
+        return
+    st.markdown(ui.section("Model details", "Pick a model here or click it in the chart above."),
+                unsafe_allow_html=True)
+    if st.session_state.get("detail_model") not in models:
+        st.session_state["detail_model"] = models[0]
+    mid = st.selectbox("Model", models, key="detail_model", format_func=R.display_name,
+                       help="Per split accuracy, its mistakes, and its slowest and most expensive cases")
+    d = explore.model_detail(r, mid)
+    cols = st.columns(2 + len(d["splits"]))
+    cols[0].markdown(ui.kpi_card("Accuracy", ui.fmt_pct(d["accuracy"]), f"{d['cases']} cases"),
+                     unsafe_allow_html=True)
+    for i, (name, v) in enumerate(d["splits"].items(), start=1):
+        cols[i].markdown(ui.kpi_card(name.capitalize(), ui.fmt_pct(v), "exact match"), unsafe_allow_html=True)
+    cols[-1].markdown(ui.kpi_card("Mistakes", str(sum(m["count"] for m in d["mistakes"])),
+                                  f"{len(d['mistakes'])} kinds"), unsafe_allow_html=True)
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        st.markdown("**Mistakes** (expected, answered)")
+        if d["mistakes"]:
+            show_frame(pd.DataFrame([{"Expected": m["label"], "Answered": m["answer"], "Count": m["count"]}
+                                     for m in d["mistakes"]]), height=min(260, 38 + 35 * len(d["mistakes"])))
+        else:
+            st.info("No mistakes. Every answer matched the label.")
+
+    def brief_frame(items):
+        return pd.DataFrame([{"Case": b["case_id"], "Answer": b["answer"], "Right": "yes" if b["match"] else "no",
+                              "ms": b["latency_ms"], "Cost": b["cost_usd"]} for b in items])
+    cfg = {"ms": st.column_config.NumberColumn("ms", format="%d"),
+           "Cost": st.column_config.NumberColumn("Cost", format="$%.5f")}
+    with c2:
+        st.markdown("**Slowest cases**")
+        show_frame(brief_frame(d["slowest"]), config=cfg)
+    with c3:
+        st.markdown("**Most expensive cases**")
+        show_frame(brief_frame(d["costliest"]), config=cfg)
+
+
+def render_mistakes(r, board):
+    if not any(x.get("label") for x in r.rows):
+        return
+    st.markdown(ui.section("Mistakes grid", "Expected label against the answer given. Click a cell to list "
+                                            "those cases in the case explorer. Double click to clear."),
+                unsafe_allow_html=True)
+    models = [b["model_id"] for b in board]
+    g1, g2 = st.columns([2, 5])
+    who = g1.selectbox("Answers from", ["all"] + models, key="grid_model",
+                       format_func=lambda m: "All models" if m == "all" else R.display_name(m))
+    mid = None if who == "all" else who
+    cells = explore.confusion(r, mid)
+    labels = (r.run.get("labels") if isinstance(r.run.get("labels"), list) else None) or         sorted({c["label"] for c in cells})
+    chart = charts.confusion_chart(cells, labels)
+    if chart is None:
+        st.info("No labeled answers to show.")
+        return
+    ev = st.altair_chart(chart, width="stretch", on_select="rerun", selection_mode="cell", key=f"grid_{who}")
+    lab, ans = _picked(ev, "cell", "label"), _picked(ev, "cell", "answer")
+    sig = (who, lab, ans)
+    if lab and ans and sig != st.session_state.get("_grid_last"):
+        st.session_state["_grid_last"] = sig
+        st.session_state["cell_filter"] = {"label": lab, "answer": ans, "model_id": mid}
+        st.rerun()
+    if not any(not c["correct"] for c in cells):
+        st.info("No mistakes. Every answer matched the label.")
+
+
+def render_head_to_head(r, board):
+    models = [b["model_id"] for b in board]
+    if len(models) < 2:
+        return
+    st.markdown(ui.section("Head to head", "Pick two models to see where they agree, where they differ and "
+                                           "who was right."), unsafe_allow_html=True)
+    if st.session_state.get("h2h_a") not in models:
+        st.session_state["h2h_a"] = models[0]
+    if st.session_state.get("h2h_b") not in models:
+        st.session_state["h2h_b"] = models[1]
+    h1, h2 = st.columns(2)
+    a = h1.selectbox("Model A", models, key="h2h_a", format_func=R.display_name)
+    b = h2.selectbox("Model B", models, key="h2h_b", format_func=R.display_name)
+    h = explore.head_to_head(r, a, b)
+    na, nb = R.display_name(a), R.display_name(b)
+    cols = st.columns(4)
+    cols[0].markdown(ui.kpi_card("Agreement", ui.fmt_pct(h["agreement"]), f"{h['agree']} of {h['cases']} cases"),
+                     unsafe_allow_html=True)
+    cols[1].markdown(ui.kpi_card(f"Only {na} right", str(h["only_a"]), "cases"), unsafe_allow_html=True)
+    cols[2].markdown(ui.kpi_card(f"Only {nb} right", str(h["only_b"]), "cases"), unsafe_allow_html=True)
+    cols[3].markdown(ui.kpi_card("Both wrong", str(h["both_wrong"]), "cases", "danger" if h["both_wrong"] else
+                                 "neutral"), unsafe_allow_html=True)
+    if a == b:
+        st.info("Pick two different models.")
+        return
+    if not h["disagreements"]:
+        st.info("These two models gave the same answer on every case.")
+        return
+    judge = {(j["model_id"], j["case_id"]): j.get("judge_score") for j in r.judge_rows}
+    who = {"a": na, "b": nb, "neither": "neither"}
+    st.caption(f"{len(h['disagreements'])} cases where they differ. Open one to see both answers.")
+    for d in h["disagreements"][:40]:
+        title = f"{d['case_id']}: expected {d['label']}. {na}: {d['a_answer']}. {nb}: {d['b_answer']}. "                 f"Right: {who[d['right']]}"
+        with st.expander(title):
+            why = R.case_rationale(d["case_id"])
+            if why:
+                st.markdown(f"**Why the label is {d['label']}** (hand written, shown after the run, never sent to "
+                            f"a model): {why}")
+            e1, e2 = st.columns(2)
+            for col, mid, ans in ((e1, a, d["a_answer"]), (e2, b, d["b_answer"])):
+                ok = ans == d["label"]
+                raw = r.answers.get((mid, d["case_id"]), "")
+                reason = explore.reply_reason(raw) or "(no rationale saved for this run)"
+                score = judge.get((mid, d["case_id"]))
+                col.markdown(f"**{R.display_name(mid)}** {ui.tag(ans, 'ok' if ok else 'miss')}",
+                             unsafe_allow_html=True)
+                col.markdown(f"Rationale: {reason}")
+                col.caption(f"Judge score: {score if score not in (None, '') else 'n/a'}")
+    if len(h["disagreements"]) > 40:
+        st.caption("Showing the first 40.")
 
 
 def render_case(r, case_id):
@@ -405,13 +641,32 @@ with tab_results:
             st.error(f"Could not read {path}: {e}")
             res = None
         if res:
-            render_results(res)
+            view = render_what_if(res, path)
+            render_results(view)
 
 
 # ================================================================== run
 with tab_run:
     if st.session_state.get("flash"):
         st.info(st.session_state.pop("flash"))
+    if st.session_state.get("run_feed"):
+        f_ = st.session_state["run_feed"]
+        st.markdown(ui.chips(["Last run", f"{f_['done']}/{f_['total']} answers", (f"{f_['right']} right", "accent"),
+                              f"{f_['wrong']} wrong", f"cost {ui.fmt_usd(f_['cost_usd'])}",
+                              f"{f_['elapsed_s']:.0f} s"]), unsafe_allow_html=True)
+    dirs = R.find_result_dirs()
+    st.markdown(ui.section("Load an existing run", "Open a saved results folder in the Results tab."),
+                unsafe_allow_html=True)
+    if dirs:
+        l1, l2 = st.columns([3, 1])
+        pick_run = l1.selectbox("Saved runs", [d.label for d in dirs], key="load_run_pick",
+                                help="Folders under results/ that have a rows.csv, newest first")
+
+        def _open_run():
+            st.session_state["source_request"] = st.session_state["load_run_pick"]
+        l2.button("Open in Results", key="load_run_go", on_click=_open_run)
+    else:
+        st.caption("No saved runs under results/ yet.")
     st.markdown(ui.section("Setup", "Mock mode needs no AWS account. Live runs use your AWS credentials and "
                                     "the Region below."), unsafe_allow_html=True)
     a1, a2, a3 = st.columns([2, 1, 2])
@@ -575,14 +830,50 @@ with tab_run:
         if sum(weights.values()) <= 0:
             st.error("At least one weight must be above 0.")
             st.stop()
+        akey = (region, mock, tuple(selected))
+        if st.session_state.get("access_key") != akey or "access" not in st.session_state:
+            with st.spinner("Checking access to each model first..."):
+                st.session_state["access"] = runner.check_access(client, selected)
+                st.session_state["access_key"] = akey
+        ok_models, failed = explore.split_access(st.session_state["access"])
+        if failed:
+            st.session_state["dropped_note"] = ("Dropped " + str(len(failed)) + " model(s) that failed the access "
+                                                "check: " + "; ".join(f"{m} ({why[:90]})" for m, why in failed.items()))
+            st.warning(st.session_state["dropped_note"])
+        else:
+            st.session_state.pop("dropped_note", None)
+        if not ok_models:
+            st.error("None of the selected models can be called. See the access check above.")
+            st.stop()
+        selected = [m for m in selected if m in ok_models]
+        total_calls = len(selected) * len(cases)
         bar = st.progress(0.0, text="Starting...")
+        stats_box = st.empty()
+        feed_box = st.empty()
+        feed = explore.LiveFeed(total_calls)
+        last = [0.0]
 
         def progress(done, total, model_id, row):
-            bar.progress(min(1.0, done / max(1, total)), text=f"{model_id}: {done}/{total}")
+            feed.add(model_id, row, step=1 if row is not None else max(1, len(cases)))
+            bar.progress(min(1.0, done / max(1, total)), text=f"{R.display_name(model_id)}: {done}/{total}")
+            now = time.time()
+            if now - last[0] < 0.25 and done < total:
+                return
+            last[0] = now
+            s_ = feed.summary()
+            stats_box.markdown(ui.chips([f"{s_['done']}/{s_['total']} answers", (f"{s_['right']} right", "accent"),
+                                         f"{s_['wrong']} wrong", f"running cost {ui.fmt_usd(s_['cost_usd'])}",
+                                         f"elapsed {s_['elapsed_s']:.0f} s"]), unsafe_allow_html=True)
+            recent = pd.DataFrame(feed.recent(12))
+            if not recent.empty:
+                feed_box.dataframe(recent.style.apply(_color_result_col, axis=None), hide_index=True,
+                                   width="stretch")
 
         cfg = runner.RunConfig(max_tokens=int(max_tokens), workers=workers, limit=int(limit) or None,
                                per_split=int(limit) if per_split and limit else None)
         rows, answers, skipped = runner.run_bakeoff(client, task, selected, prices, cfg, progress)
+        st.session_state["run_feed"] = feed.summary()
+        skipped.update(failed)
         ran = [m for m in selected if m not in skipped]
         judge_rows, judge_cost = [], None
         if use_judge and rows:
@@ -600,6 +891,8 @@ with tab_run:
                          prices)
         st.session_state["latest_dir"] = out_dir
         st.session_state["source_request"] = LATEST
-        st.session_state["flash"] = f"Run finished and saved to {out_dir}. Open the Results tab to see it."
+        st.session_state["flash"] = (f"Run finished and saved to {out_dir}. Open the Results tab to see it."
+                                     + (" " + st.session_state["dropped_note"] if st.session_state.get("dropped_note")
+                                        else ""))
         bar.empty()
         st.rerun()

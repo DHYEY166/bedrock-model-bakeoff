@@ -243,17 +243,25 @@ def _by_case(rows):
     return cases
 
 
-def case_matrix(r, split=None, only_misses=False, query=""):
-    """One row per case with each model's answer. Filter by split, misses and a text in the case ID."""
+def case_matrix(r, split=None, only_misses=False, query="", label=None, disagree=False, case_ids=None):
+    """One row per case with each model's answer. Filter by split, label, misses (any model wrong),
+    disagreement between models, a list of case IDs and a text in the case ID."""
     out = []
+    wanted = set(case_ids) if case_ids is not None else None
     for cid, rows in _by_case(r.rows).items():
         first = rows[0]
         if split and split != "all" and first.get("split", "") != split:
+            continue
+        if label and label != "all" and first.get("label", "") != label:
+            continue
+        if wanted is not None and cid not in wanted:
             continue
         if query and query.lower() not in cid.lower():
             continue
         misses = sum(1 for x in rows if not int(x["match"]))
         if only_misses and misses == 0:
+            continue
+        if disagree and len({x["answer"] for x in rows}) < 2:
             continue
         out.append({"case_id": cid, "split": first.get("split", ""), "label": first.get("label", ""),
                     "misses": misses,

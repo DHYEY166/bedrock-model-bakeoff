@@ -77,6 +77,14 @@ code, pre, kbd {{ font-family: {MONO_STACK} !important; }}
               font-family: {MONO_STACK} !important; font-size: 0.82rem; margin: 0.4rem 0; white-space: pre-wrap;
               color: {p['ink']}; }}
 .empty .cmd, .empty .cmd * {{ font-family: {MONO_STACK} !important; }}
+.chiprows {{ display: flex; flex-direction: column; gap: 0.3rem; margin: 0.4rem 0 0.8rem 0; }}
+.chiprow {{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; background: {p['surface']};
+           border: 1px solid {p['line']}; border-radius: 8px; padding: 0.35rem 0.6rem; }}
+.chiprow .cid {{ font-family: {MONO_STACK} !important; font-size: 0.8rem; color: {p['ink']}; min-width: 4.5rem; }}
+.achip {{ font-size: 0.72rem; padding: 0.08rem 0.45rem; border-radius: 999px; font-variant-numeric: tabular-nums; }}
+.achip b {{ font-weight: 600; }}
+.achip-ok {{ background: {p['success_soft']}; color: {p['success']}; }}
+.achip-miss {{ background: {p['danger_soft']}; color: {p['danger']}; }}
 .small-note {{ font-size: 0.78rem; color: {p['ink_faint']}; }}
 
 button[kind="primary"] {{ background: {p['accent']}; border-color: {p['accent']}; border-radius: 8px; font-weight: 600; }}
