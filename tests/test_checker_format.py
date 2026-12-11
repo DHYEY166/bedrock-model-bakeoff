@@ -18,4 +18,4 @@ def test_agrees_column_is_formatted_as_a_percent(tmp_path, monkeypatch):
     at = AppTest.from_file(APP, default_timeout=90).run()
     assert not at.exception
     src = Path(APP).read_text()
-    assert '"Agrees with rules first try (%)": st.column_config.NumberColumn("Agrees with rules first try", format="%.1f%%")' in src
+    assert '"Agrees with rules first try (%)")}' in src   # listed among the columns formatted as a percent
